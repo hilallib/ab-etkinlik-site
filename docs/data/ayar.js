@@ -1,0 +1,2 @@
+/* build.py üretir (tek kaynak). Elle düzenleme. */
+window.SITE={"kitleGorsel": ["akademisyen", "danisman", "girisimci", "kamu"], "whatsapp": "https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum.", "hibeAsistan": "https://hibe-ab-etkinlik.com", "eposta": "abetkinlikglobalb@gmail.com", "googleYorumUrl": null};

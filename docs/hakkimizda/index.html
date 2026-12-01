@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakkımızda | AB Etkinlik, bir GlobalB markası</title>
+<meta name="description" content="AB Etkinlik, 2008&#x27;den bu yana AB proje kamplarını tek çatı altında toplayan GlobalB markası. Eğitmen Hilal Baktaş ve yapay zeka destekli proje yazma yaklaşımımız.">
+<link rel="canonical" href="https://www.ab-etkinlik.com/hakkimizda/">
+<meta name="theme-color" content="#020A24">
+<link rel="icon" href="../assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="AB Etkinlik">
+<meta property="og:title" content="AB Etkinlik hakkında">
+<meta property="og:description" content="AB Etkinlik, 2008&#x27;den bu yana AB proje kamplarını tek çatı altında toplayan GlobalB markası. Eğitmen Hilal Baktaş ve yapay zeka destekli proje yazma yaklaşımımız.">
+<meta property="og:url" content="https://www.ab-etkinlik.com/hakkimizda/">
+<meta property="og:image" content="https://www.ab-etkinlik.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<script>(function(d){d.className="js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?" reduce":"")})(document.documentElement)</script>
+<link rel="stylesheet" href="../css/site.css?v=7">
+</head>
+<body data-kok="../" data-sayfa="hakkimizda" data-mood="mavi">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<div class="sahne" aria-hidden="true"><canvas id="sahne"></canvas></div>
+<div class="film-grain" aria-hidden="true"></div>
+<canvas id="iz" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <a class="brand" href="../" aria-label="AB Etkinlik ana sayfa"><img src="../assets/ab-etkinlik-logo.png" alt="AB Etkinlik" width="58" height="49"></a>
+  <div class="hud-tele" aria-hidden="true">
+    <span class="tele-dot"></span><span class="tele-ad">Görev kontrol</span>
+    <span class="tele-saat" data-saat="Europe/Istanbul">İST --:--</span>
+    <span class="tele-saat" data-saat="Europe/Brussels">BRÜ --:--</span>
+  </div>
+  <nav class="hud-nav" id="ana-menu" aria-label="Ana menü">
+    <ol>
+      <li><a href="../ab-proje-yazma-egitimi/"><i>01</i>Birebir eğitim</a></li>
+      <li><a href="../ai-agent-nedir/"><i>02</i>AI agent</a></li>
+      <li><a href="../kurumsal-ab-proje-egitimi/"><i>03</i>Kurumsal</a></li>
+      <li><a href="../webinar-ab-proje-yazma/"><i>04</i>Webinar</a></li>
+      <li><a href="../haberler/"><i>05</i>Fon haritası</a></li>
+      <li><a href="../hakkimizda/" aria-current="page"><i>06</i>Hakkımızda</a></li>
+      <li><a href="../iletisim/"><i>07</i>İletişim</a></li>
+    </ol>
+  </nav>
+  <div class="hud-eylem">
+    <button class="ses-btn" type="button" aria-pressed="false" aria-label="Ambient sesi aç"><span class="ses-ikon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ses-yazi">Ses</span></button>
+    <button class="kmd-btn" type="button" aria-haspopup="dialog" aria-controls="kmd" aria-label="Komut paletini aç"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 12.7 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="kmd-yazi">Komut</span><span class="kmd-yazi-m">Menü</span><kbd>⌘K</kbd></button>
+    <a class="btn btn-gold btn-sm hud-cta" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener"><img class="gor-av" src="../assets/img/hilal-whatsapp-240.webp" alt="" width="28" height="28">Görüşme iste</a>
+  </div>
+  <div class="hud-ilerleme" aria-hidden="true"><i></i></div>
+</header>
+
+<div class="kmd" id="kmd" role="dialog" aria-modal="true" aria-label="Komut paleti" hidden>
+  <div class="kmd-ort" data-kapat></div>
+  <div class="kmd-kutu">
+    <div class="kmd-ust">
+      <span class="kmd-isaret" aria-hidden="true">&gt;_</span>
+      <input class="kmd-input" type="text" role="combobox" aria-expanded="true" aria-controls="kmd-liste" aria-autocomplete="list" placeholder="Ara: sayfa, eğitim, fon…" autocomplete="off" spellcheck="false" aria-label="Komut ara">
+      <button class="kmd-x" type="button" data-kapat aria-label="Kapat">Esc</button>
+    </div>
+    <div class="kmd-liste" id="kmd-liste" role="listbox" aria-label="Sonuçlar"></div>
+    <div class="kmd-alt" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> git</span><span><kbd>Esc</kbd> kapat</span><span class="kmd-say"></span></div>
+  </div>
+</div>
+
+<div class="rail" aria-hidden="false"><div class="rail-fill"></div><ol aria-label="Bu sayfadaki bölümler"></ol></div>
+
+<main id="icerik">
+<div class="zaman">
+<section class="hero page-hero" id="giris" data-rail="Giriş">
+  <div class="wrap">
+    <div class="hero-grid vis-genis">
+      <div>
+        <p class="kicker">Hakkımızda</p>
+        <h1>Bilgi değil, kapasite inşa ediyoruz.</h1>
+        <p class="lead">Projeler ve eğitimlerle kurum ve kişilerin rekabet gücünü artırmayı amaçlıyoruz.</p>
+      </div>
+      <div class="hero-vis" data-hero="zaman"><canvas role="img" aria-label="2008'den bugüne zaman tüneli: AB proje kampları, eğitimler, atölyeler ve online programlar, yapay zekâ destekli yöntem"></canvas><span class="zaman-hilal" aria-hidden="true"><img src="../assets/hilal-baktas-kesik.webp" alt="" width="120" height="120" loading="lazy"></span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section surface" id="hikaye" data-rail="Hikâye" data-rehber="Bugünün sorunlarına yalnız bilgi değil, kapasite gerekir.">
+  <div class="wrap">
+    <div class="sec-head"><h2>2008'den bugüne</h2></div>
+    <div class="article">
+      <p>AB Etkinlik, 2008'den bu yana yürüttüğümüz Avrupa Birliği proje kamplarını tek çatı altında toplayan bir GlobalB markası. Avrupa Birliği, Kalkınma Ajansları ve ulusal kurumların sunduğu hibe ve desteklerde bilgi ve rehberlik ihtiyacını karşılamak için kuruldu.</p>
+      <details class="ay"><summary>Ayrıntı</summary>
+      <p>Proje yazmayı öğrenmek, hibelerden nasıl yararlanılacağını bilmek ve bu alanda kariyer yapmak isteyen sanayi kuruluşları, KOBİ'ler, kamu kurumları, yerel yönetimler, üniversiteler, STK çalışanları ve öğrenciler için eğitimler, atölyeler, kamplar ve online programlar düzenliyoruz.</p>
+      <p>IPA, Horizon Europe, Erasmus+, Kalkınma Ajansları, TÜBİTAK, Dünya Bankası, büyükelçilikler ve Birleşmiş Milletler gibi fon sağlayan kurumlara yönelik projelerin hazırlanması, yönetimi, izlenmesi ve değerlendirilmesi konularında çalışıyoruz. Yılların tecrübesini bugün yapay zekayla birleştiriyoruz.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hizmetler" data-rail="Hizmetler">
+  <div class="wrap">
+    <div class="sec-head"><h2>Danışmanlık verdiğimiz alanlar</h2></div>
+    <ul class="split-list">
+      <li><h4>AB projeleri ve hibe programları</h4></li>
+      <li><h4>Proje yazımı ve yönetimi</h4></li>
+      <li><h4>Kurumlara özel eğitim ve kapasite geliştirme</h4></li>
+      <li><h4>Yapay zeka destekli proje geliştirme</h4></li>
+      <li><h4>Stratejik planlama ve ihtiyaç analizi</h4></li>
+      <li><h4>Kamu, STK ve üniversite iş birlikleri için ortaklık geliştirme</h4></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section surface" id="egitmen" data-rail="Eğitmen" data-rehber="Felsefenin sorgulama ruhunu teknoloji ve proje yönetimiyle harmanlamayı seviyorum.">
+  <div class="wrap">
+    <div class="person">
+      <div class="holo">
+        <div class="holo-isik" aria-hidden="true"></div>
+        <div class="holo-halka" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="h3" cx="100" cy="100" r="97"/><circle class="h1" cx="100" cy="100" r="90"/><circle class="h2" cx="100" cy="100" r="82"/><g class="yg" data-yildizlar="100 100 97"></g></svg></div>
+        <img class="holo-foto" src="../assets/hilal-baktas-kesik.webp" alt="Hilal Baktaş" width="605" height="1049" loading="lazy">
+        <div class="holo-tara" aria-hidden="true"></div>
+        <div class="holo-zemin" aria-hidden="true"></div>
+        <div class="holo-katman" aria-hidden="true"></div>
+        <p class="holo-ad"><b>Hibe AI Asistanı</b> <span>eğitmen: Hilal Baktaş</span></p>
+        <ul class="holo-chip" aria-label="Eğitmen Hilal Baktaş hakkında"><li>GlobalB kurucu ortağı</li><li>AB proje uzmanı</li><li>2008'den bu yana</li><li>İTÜ misafir öğretim üyesi</li></ul>
+      </div>
+
+      <div>
+        <div class="sec-head"><h2>Hilal Baktaş</h2></div>
+        <p class="role">GlobalB kurucu ortağı, AB proje uzmanı, eğitmen</p>
+        <ul class="chips"><li>AB proje deneyimi</li><li>İTÜ misafir öğretim üyesi</li><li>Felsefe ve akademi</li><li>CryptoFemale ve FelseFemina</li></ul>
+        <details class="ay"><summary>Ayrıntı</summary><ul class="split-list" style="grid-template-columns:1fr">
+          <li><h4>AB proje deneyimi</h4><p>2008'den beri GlobalB'de Erasmus+, Horizon Europe, IPA ve COSME programlarında danışmanlık ve eğitmenlik.</p></li>
+          <li><h4>İTÜ misafir öğretim üyesi</h4><p>Yaratıcı Endüstrilerde Blockchain Teknolojisi dersi; yapay zeka ve blockchain proje yazımı.</p></li>
+          <li><h4>Felsefe ve akademi</h4><p>Yeditepe Üniversitesi felsefe yüksek lisansı; Schopenhauer ve Camus üzerine çalışmalar.</p></li>
+          <li><h4>CryptoFemale ve FelseFemina</h4><p>Kadınların teknoloji ekosistemindeki görünürlüğü için topluluk; filozof kadınların görünürlüğüne odaklanan marka.</p></li>
+        </ul></details>
+        <blockquote>“Felsefenin sorgulama ruhunu teknoloji ve proje yönetimiyle harmanlamayı seviyorum.”</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="aile" data-rail="Aile">
+  <div class="wrap">
+    <div class="sec-head"><h2>Aynı çatı altında</h2></div>
+    <div class="doors">
+      <a class="panel" href="https://globalbcompany.com" rel="noopener"><span class="tag">Şirket</span><h3>GlobalB A.Ş.</h3><p>AB Etkinlik'in çatısı: eğitim, danışmanlık ve bilişim.</p><span class="go">globalbcompany.com</span></a>
+      <a class="panel" href="https://uphbacademy.com.tr" rel="noopener"><span class="tag">Kardeş marka</span><h3>UP-HB Academy</h3><p>Üretken yapay zeka ve AI agent eğitimleri.</p><span class="go">uphbacademy.com.tr</span></a>
+      <a class="panel" href="https://hibe-ab-etkinlik.com" rel="noopener"><span class="tag">Araç</span><h3>HiBe AI Asistanı</h3><p>Hibe programları ve PCM adımlarında yanında olan yapay zeka asistanı.</p><span class="go">hibe-ab-etkinlik.com</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brandline">
+        <img src="../assets/ab-etkinlik-logo.png" alt="AB Etkinlik" width="84" height="71" loading="lazy">
+        <p>2008'den bu yana AB ve diğer hibe programları için proje yazıyor, yazmayı öğretiyoruz.</p>
+      </div>
+      <div>
+        <h3>Eğitimler</h3>
+        <ul>
+          <li><a href="../ab-proje-yazma-egitimi/">Birebir AB proje yazma</a></li>
+          <li><a href="../kurumsal-ab-proje-egitimi/">Kurumlara özel eğitim</a></li>
+          <li><a href="../webinar-ab-proje-yazma/">AI &amp; Projeler webinarları</a></li>
+          <li><a href="https://hibe-ab-etkinlik.com" rel="noopener">HiBe AI Asistanı</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>AB Etkinlik</h3>
+        <ul>
+          <li><a href="../haberler/">Fon haritası</a></li>
+          <li><a href="../hakkimizda/">Hakkımızda</a></li>
+          <li><a href="../testimonials/">Katılımcı yorumları</a></li>
+          <li><a href="https://uphbacademy.com.tr" rel="noopener">UP-HB Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>İletişim</h3>
+        <ul>
+          <li><a href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." rel="noopener" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:abetkinlikglobalb@gmail.com">abetkinlikglobalb@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/ab_etkinlik/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/hilalbaktas/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@hilal_baktas" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-line">AB Etkinlik bir <a href="https://globalbcompany.com" rel="noopener">GlobalB A.Ş.</a> markasıdır. Fulya Elit Plaza No: 6-1, İç Kapı No: 16, Beşiktaş, İstanbul. <a href="../gizlilik/">Gizlilik ve çerez politikası</a> · <a href="../mesafelisatissozlesmesi/">Mesafeli satış sözleşmesi</a></p>
+  </div>
+</footer>
+
+<aside class="rehber" aria-label="Hibe AI Asistanı">
+  <button class="rehber-dugme" type="button" aria-expanded="false" aria-controls="hibe-panel" aria-haspopup="dialog" aria-label="HiBe AI Asistanını aç">
+    <span class="rehber-halka" aria-hidden="true"></span>
+    <img class="rehber-yuz" src="../assets/img/hilal-yari-robot.webp" alt="" width="64" height="64" loading="lazy">
+    <img class="rehber-logo" src="../assets/ab-etkinlik-logo.png" alt="" width="26" height="22" loading="lazy">
+  </button>
+</aside>
+
+<section class="hibe-panel" id="hibe-panel" role="dialog" aria-modal="true" aria-labelledby="hibe-baslik" hidden>
+  <header class="hibe-ust">
+    <img src="../assets/img/hilal-yari-robot.webp" alt="" width="46" height="46" loading="lazy">
+    <div class="hibe-kim"><h2 id="hibe-baslik">HiBe AI Asistanı</h2><span>eğitmen: Hilal Baktaş</span></div>
+    <a class="hibe-yeni" href="https://hibe-ab-etkinlik.com" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+    <button class="hibe-x" type="button" aria-label="Asistan panelini kapat">Esc</button>
+  </header>
+  <p class="rehber-metin" aria-live="polite"></p>
+  <div class="hibe-govde">
+    <div class="hibe-yukle"><img src="../assets/img/hilal-yari-robot.webp" alt="" width="96" height="96"><span>bağlanıyor…</span></div>
+    <p class="hibe-hata" hidden>Asistan şu an açılamadı. <a href="https://hibe-ab-etkinlik.com" target="_blank" rel="noopener">Yeni sekmede deneyin ↗</a></p>
+  </div>
+  <p class="hibe-not">Kişisel bilgi paylaşmayın.</p>
+  <span class="hibe-tara" aria-hidden="true"></span>
+</section>
+
+
+<a class="wa-mini wa-yuvarlak" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener" aria-label="Hilal'e WhatsApp'tan yaz"><span class="wa-halka" aria-hidden="true"></span><img src="../assets/img/hilal-whatsapp-240.webp" alt="" width="64" height="64" loading="lazy"><span class="wa-rozet" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.4 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></span><span class="wa-etiket">WhatsApp'tan yaz</span></a>
+
+<script defer src="../js/vendor/three.min.js?v=7"></script>
+<script defer src="../data/ayar.js?v=7"></script>
+<script defer src="../data/yorumlar.js?v=7"></script>
+<script defer src="../data/komutlar.js?v=7"></script>
+<script defer src="../data/rehber.js?v=7"></script>
+<script defer src="../data/cagrilar.js?v=7"></script>
+<script defer src="../js/site.js?v=7"></script>
+<script defer src="../js/sahne.js?v=7"></script>
+<script defer src="../js/hero.js?v=7"></script>
+</body>
+</html>

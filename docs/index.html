@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB Etkinlik | Yapay Zeka Destekli AB ve Hibe Proje Yazma Eğitimi</title>
+<meta name="description" content="2008&#x27;den bu yana AB ve diğer hibe programları için proje yazıyor, yazmayı öğretiyoruz. Birebir eğitim, kurumlara özel programlar ve yapay zeka destekli PCM.">
+<link rel="canonical" href="https://www.ab-etkinlik.com/">
+<meta name="theme-color" content="#020A24">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="AB Etkinlik">
+<meta property="og:title" content="AB Etkinlik: projeni fon dünyasına bağlıyoruz">
+<meta property="og:description" content="2008&#x27;den bu yana AB ve diğer hibe programları için proje yazıyor, yazmayı öğretiyoruz. Birebir eğitim, kurumlara özel programlar ve yapay zeka destekli PCM.">
+<meta property="og:url" content="https://www.ab-etkinlik.com/">
+<meta property="og:image" content="https://www.ab-etkinlik.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<script>(function(d){d.className="js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?" reduce":"")})(document.documentElement)</script>
+<link rel="stylesheet" href="css/site.css?v=7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "AB Etkinlik",
+  "url": "https://www.ab-etkinlik.com",
+  "logo": "https://www.ab-etkinlik.com/assets/ab-etkinlik-logo.png",
+  "parentOrganization": { "@type": "Organization", "name": "GlobalB A.Ş.", "url": "https://globalbcompany.com" },
+  "address": { "@type": "PostalAddress", "streetAddress": "Fulya Elit Plaza No: 6-1, İç Kapı No: 16", "addressLocality": "Beşiktaş, İstanbul", "addressCountry": "TR" },
+  "email": "abetkinlikglobalb@gmail.com",
+  "telephone": "+90 212 258 81 21",
+  "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "abetkinlikglobalb@gmail.com", "telephone": "+90 532 436 30 68", "availableLanguage": ["Turkish", "English"] },
+  "sameAs": ["https://www.instagram.com/ab_etkinlik/", "https://www.youtube.com/@hilal_baktas"]
+}
+</script>
+</head>
+<body data-kok="" data-sayfa="index" data-mood="yolculuk">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<div class="sahne" aria-hidden="true"><canvas id="sahne"></canvas></div>
+<div class="film-grain" aria-hidden="true"></div>
+<canvas id="iz" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <a class="brand" href="" aria-label="AB Etkinlik ana sayfa"><img src="assets/ab-etkinlik-logo.png" alt="AB Etkinlik" width="58" height="49"></a>
+  <div class="hud-tele" aria-hidden="true">
+    <span class="tele-dot"></span><span class="tele-ad">Görev kontrol</span>
+    <span class="tele-saat" data-saat="Europe/Istanbul">İST --:--</span>
+    <span class="tele-saat" data-saat="Europe/Brussels">BRÜ --:--</span>
+  </div>
+  <nav class="hud-nav" id="ana-menu" aria-label="Ana menü">
+    <ol>
+      <li><a href="ab-proje-yazma-egitimi/"><i>01</i>Birebir eğitim</a></li>
+      <li><a href="ai-agent-nedir/"><i>02</i>AI agent</a></li>
+      <li><a href="kurumsal-ab-proje-egitimi/"><i>03</i>Kurumsal</a></li>
+      <li><a href="webinar-ab-proje-yazma/"><i>04</i>Webinar</a></li>
+      <li><a href="haberler/"><i>05</i>Fon haritası</a></li>
+      <li><a href="hakkimizda/"><i>06</i>Hakkımızda</a></li>
+      <li><a href="iletisim/"><i>07</i>İletişim</a></li>
+    </ol>
+  </nav>
+  <div class="hud-eylem">
+    <button class="ses-btn" type="button" aria-pressed="false" aria-label="Ambient sesi aç"><span class="ses-ikon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ses-yazi">Ses</span></button>
+    <button class="kmd-btn" type="button" aria-haspopup="dialog" aria-controls="kmd" aria-label="Komut paletini aç"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 12.7 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="kmd-yazi">Komut</span><span class="kmd-yazi-m">Menü</span><kbd>⌘K</kbd></button>
+    <a class="btn btn-gold btn-sm hud-cta" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener"><img class="gor-av" src="assets/img/hilal-whatsapp-240.webp" alt="" width="28" height="28">Görüşme iste</a>
+  </div>
+  <div class="hud-ilerleme" aria-hidden="true"><i></i></div>
+</header>
+
+<div class="kmd" id="kmd" role="dialog" aria-modal="true" aria-label="Komut paleti" hidden>
+  <div class="kmd-ort" data-kapat></div>
+  <div class="kmd-kutu">
+    <div class="kmd-ust">
+      <span class="kmd-isaret" aria-hidden="true">&gt;_</span>
+      <input class="kmd-input" type="text" role="combobox" aria-expanded="true" aria-controls="kmd-liste" aria-autocomplete="list" placeholder="Ara: sayfa, eğitim, fon…" autocomplete="off" spellcheck="false" aria-label="Komut ara">
+      <button class="kmd-x" type="button" data-kapat aria-label="Kapat">Esc</button>
+    </div>
+    <div class="kmd-liste" id="kmd-liste" role="listbox" aria-label="Sonuçlar"></div>
+    <div class="kmd-alt" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> git</span><span><kbd>Esc</kbd> kapat</span><span class="kmd-say"></span></div>
+  </div>
+</div>
+
+<div class="rail" aria-hidden="false"><div class="rail-fill"></div><ol aria-label="Bu sayfadaki bölümler"></ol></div>
+
+<main id="icerik">
+<section class="yol" id="yolculuk" data-rail="Yolculuk" data-mood="yolculuk" style="--n:7" aria-label="Fikirden fona: yolculuk">
+  <div class="yol-sticky">
+    <div class="yol-hud" aria-hidden="true"><span>Fikirden fona</span><br><b data-yh-no>01 / 07</b> · <span data-yh-ad>Kıvılcım</span><br><b data-yh-yuz>0%</b> yol<span class="yh-bar"><i></i></span></div>
+
+    <article class="yb is-on" id="giris" data-yb="0" data-ad="Kıvılcım" data-rehber="İstanbul'dan Brüksel'e: proje gider, fon gelir.">
+      <div class="wrap"><div class="yb-in">
+        <p class="kicker">AI agent ile hibe eğitimi · birebir özel ders</p>
+        <h1>Projeni fon dünyasına bağlıyoruz.</h1>
+        <p class="lead">İstanbul'dan Brüksel'e: proje gider, fon gelir. 2008'den bu yana AB ve hibe projeleri yazıyor, yazmayı öğretiyoruz.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="ab-proje-yazma-egitimi/">Birebir özel ders: AI agent ekibinle proje yaz</a>
+          <a class="btn btn-line" href="ai-agent-nedir/">AI agent nedir?</a>
+        </div>
+        <ul class="facts">
+          <li><strong><span data-sayac="2008" data-grup="0">2008</span>'den beri</strong>AB proje kampları</li>
+          <li><strong data-sayac="5" data-ondalik="1">5,0</strong>105 Google yorumu</li>
+          <li><strong><span data-sayac="20">20</span> fon merkezi</strong>haritada</li>
+        </ul>
+      </div></div>
+    </article>
+
+    <article class="yb" data-yb="1" data-ad="Problem ağacı" data-rehber="Nedenleri ve sonuçlarıyla problem ağacını kur.">
+      <div class="wrap"><div class="yb-in">
+        <span class="yb-no">02 · Problem ağacı</span>
+        <h2>Ana problemi tespit et.</h2>
+        <p>Nedenleri ve sonuçlarıyla problem ağacını kur.</p>
+        <div class="yb-not"><span><b>Sonuç</b> yukarıda</span><span><b>Ana problem</b> ortada</span><span><b>Neden</b> aşağıda</span></div>
+      </div></div>
+    </article>
+
+    <article class="yb" data-yb="2" data-ad="Amaç ağacı" data-rehber="Problem ağacı amaç ağacına dönüşür: sonuç genel amaç, ana problem özel amaç olur.">
+      <div class="wrap"><div class="yb-in">
+        <span class="yb-no">03 · Amaç ağacı</span>
+        <h2>Problem, amaca dönüşür.</h2>
+        <p>Sonuç genel amaç, ana problem özel amaç, nedenler beklenen sonuç olur.</p>
+        <div class="yb-not"><span><b>Genel amaç</b></span><span><b>Özel amaç</b></span><span><b>Beklenen sonuç</b></span></div>
+      </div></div>
+    </article>
+
+    <article class="yb" data-yb="3" data-ad="Mantıksal çerçeve" data-rehber="Faaliyetler, sonuçlar, göstergeler, doğrulama kaynakları.">
+      <div class="wrap"><div class="yb-in">
+        <span class="yb-no">04 · Mantıksal çerçeve</span>
+        <h2>Mantıksal çerçeveyi kur.</h2>
+        <p>Faaliyetler, sonuçlar, göstergeler, doğrulama kaynakları: tek tabloda.</p>
+        <div class="yb-not"><span><b>Gösterge</b></span><span><b>Doğrulama</b></span><span><b>Varsayım</b></span></div>
+      </div></div>
+    </article>
+
+    <article class="yb" data-yb="4" data-ad="Konsorsiyum" data-rehber="Projeye kimin, hangi rolle katılacağına birlikte karar veriyoruz.">
+      <div class="wrap"><div class="yb-in">
+        <span class="yb-no">05 · Konsorsiyum</span>
+        <h2>Ortaklarını belirle.</h2>
+        <p>Projeye kimin, hangi rolle katılacağına birlikte karar veriyoruz.</p>
+      </div></div>
+    </article>
+
+    <article class="yb" data-yb="5" data-ad="Başvuru" data-rehber="Beyaz ışık: İstanbul'dan giden proje. Altın ışık: Avrupa'dan gelen fon.">
+      <div class="wrap"><div class="yb-in">
+        <span class="yb-no">06 · Başvuru</span>
+        <h2>Başvuru Brüksel'e gider.</h2>
+        <p>EU Login, Funding &amp; Tenders ve OID kaydıyla başvuru yapılır. Beyaz ışık: giden proje, altın ışık: gelen fon.</p>
+        <ul class="yb-fon" aria-label="Haritadaki fon merkezleri"></ul>
+      </div></div>
+    </article>
+
+    <article class="yb" id="yildizlar" data-yb="6" data-ad="Fon" data-rehber="Kısa bir görüşmede fikrini, kurumunu ve uygun çağrıları konuşuyoruz.">
+      <div class="wrap"><div class="yb-in">
+        <span class="yb-no">07 · Fon</span>
+        <h2>Projen hangi fona uyar? Birlikte bakalım.</h2>
+        <p>Kısa bir görüşmede fikrini ve uygun çağrıları konuşuyoruz.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="ab-proje-yazma-egitimi/">Birebir özel ders: AI agent ekibinle proje yaz</a>
+          <a class="btn btn-line" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener">Görüşme iste</a>
+        </div>
+      </div></div>
+    </article>
+
+    <aside class="wa-gelen" id="wa-gelen" aria-label="WhatsApp ile iletişim" hidden>
+      <span class="wa-nabiz" aria-hidden="true"><i></i><i></i></span>
+      <img src="assets/img/hilal-whatsapp-240.webp" alt="" width="64" height="64" loading="lazy">
+      <div><p>Projen hakkında konuşalım mı?</p><a class="btn btn-gold btn-sm" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yaz</a></div>
+      <button type="button" class="wa-kapat" aria-label="Kartı kapat">×</button>
+    </aside>
+    <nav class="yol-wp" aria-label="Yolculuk durakları"><ol>
+      <li><button type="button">Kıvılcım</button></li><li><button type="button">Problem</button></li><li><button type="button">Amaç</button></li><li><button type="button">Çerçeve</button></li><li><button type="button">Ortaklar</button></li><li><button type="button">Başvuru</button></li><li><button type="button">Fon</button></li>
+    </ol></nav>
+    <div class="yol-ipucu" aria-hidden="true">Kaydır</div>
+  </div>
+</section>
+
+<section class="kopru" id="kopru" data-rail="Köprü" data-mood="altin" data-rehber="İstanbul'dan Brüksel'e: proje gider, fon gelir.">
+  <div class="kopru-sahne" aria-hidden="true">
+    <picture><source type="image/webp" srcset="assets/img/codex/hero-isik-kopru.webp"><img src="assets/img/codex/hero-isik-kopru.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false"><path class="yay-izi" pathLength="100" d="M490 318 C502 314 533 296 560 292 C587 288 622 287 650 292 C678 297 707 309 730 320 C753 331 767 346 790 360 C813 374 842 393 870 405 C898 417 932 422 960 430 C988 438 1017 442 1040 455 C1063 468 1083 491 1100 510 C1117 529 1130 551 1140 570 C1150 589 1157 613 1160 622"/><path class="yay-isik" pathLength="100" d="M490 318 C502 314 533 296 560 292 C587 288 622 287 650 292 C678 297 707 309 730 320 C753 331 767 346 790 360 C813 374 842 393 870 405 C898 417 932 422 960 430 C988 438 1017 442 1040 455 C1063 468 1083 491 1100 510 C1117 529 1130 551 1140 570 C1150 589 1157 613 1160 622"/><path class="yay-isik ikinci" pathLength="100" d="M490 318 C502 314 533 296 560 292 C587 288 622 287 650 292 C678 297 707 309 730 320 C753 331 767 346 790 360 C813 374 842 393 870 405 C898 417 932 422 960 430 C988 438 1017 442 1040 455 C1063 468 1083 491 1100 510 C1117 529 1130 551 1140 570 C1150 589 1157 613 1160 622"/><circle class="uc" cx="490" cy="318" r="10"/><circle class="uc" cx="1160" cy="622" r="10"/></svg>
+  </div>
+  <div class="kopru-perde" aria-hidden="true"></div>
+  <div class="wrap"><div class="kopru-metin">
+    <h2>İstanbul'dan Brüksel'e: proje gider, fon gelir.</h2>
+    <p class="lead">Fikrini kabul alan projeye çevirmeyi AI agent ekibiyle, birebir derste öğren.</p>
+    <a class="btn btn-gold" href="ab-proje-yazma-egitimi/">Birebir özel derse başla</a>
+  </div></div>
+</section>
+
+<section class="section" id="asistan" data-rail="Asistan" data-mood="mavi" data-rehber="Kısa bir görüşmede fikrini, kurumunu ve uygun çağrıları konuşuyoruz.">
+  <div class="wrap">
+    <div class="asistan">
+      <div class="as-sahne" aria-hidden="false">
+        <div class="as-halka" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="h3" cx="100" cy="100" r="97"/><circle class="h1" cx="100" cy="100" r="90"/><circle class="h2" cx="100" cy="100" r="82"/><g class="yg" data-yildizlar="100 100 97"></g></svg></div>
+        <img class="as-yuz" src="assets/img/hilal-yari-robot.webp" alt="Hibe AI Asistanı: yarısı yapay zekâ, yarısı Hilal Baktaş" width="440" height="436" loading="lazy">
+        <span class="as-tara" aria-hidden="true"></span>
+        <span class="as-logo" aria-hidden="true"><img src="assets/ab-etkinlik-logo.png" alt="" width="46" height="39" loading="lazy"></span>
+      </div>
+      <div class="as-metin">
+        <p class="kicker">Hibe AI Asistanı</p>
+        <h2>Yarısı yapay zekâ, yarısı Hilal.</h2>
+        <p class="lead">Eğitmen Hilal Baktaş'ın yapay zekâ destekli asistanı: hibe ve AB proje yazımında yanında.</p>
+        <p class="as-balon" aria-live="polite" data-cumleler="İstanbul'dan Brüksel'e: proje gider, fon gelir.|Yapay zeka bu mantığı hızlandırır; yerine geçmez.|Hiç proje deneyimi olmayanlar için de tasarlandı: yalın, katılımcı dostu, adım adım.|Kısa bir görüşmede fikrini, kurumunu ve uygun çağrıları konuşuyoruz.">İstanbul'dan Brüksel'e: proje gider, fon gelir.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold" data-asistan-ac>Asistanı dene</button>
+          <a class="btn btn-line" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener"><img class="gor-av" src="assets/img/hilal-whatsapp-240.webp" alt="" width="28" height="28">Görüşme iste</a>
+        </div>
+        <p class="as-ikinci"><a href="ai-agent-nedir/">AI agent nedir?</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="agent" data-rail="AI agent" data-mood="mavi" data-rehber="AI agent hedefi alır, araç kullanır, adım adım çalışır ve sonucu getirir; kararı sen verirsin.">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>AI agent nedir?</h2>
+      <p class="lead">Sohbet eden değil, işi yapan yapay zekâ.</p>
+    </div>
+    <ol class="agent-adim">
+      <li class="panel"><svg class="ag-ik" viewBox="0 0 120 60" aria-hidden="true"><circle class="n" cx="14" cy="30" r="7"/><path class="l" d="M21 30 H62"/><rect class="n" x="62" y="22" width="16" height="16"/><path class="l" d="M78 30 H100"/><circle class="p" cx="14" cy="30" r="3"/></svg><b>01</b><h3>Hedefi alır, araç kullanır</h3><p>Hedef verirsin, agent araçlarla işe girişir.</p></li>
+      <li class="panel"><svg class="ag-ik" viewBox="0 0 120 60" aria-hidden="true"><circle class="n" cx="60" cy="30" r="20"/><path class="l d" d="M60 10 A20 20 0 0 1 80 30"/><circle class="p" cx="60" cy="10" r="3"/></svg><b>02</b><h3>Adım adım çalışır, sonucu getirir</h3><p>Düşünür, yapar, kontrol eder.</p></li>
+      <li class="panel"><svg class="ag-ik" viewBox="0 0 120 60" aria-hidden="true"><circle class="n" cx="60" cy="12" r="7"/><path class="l" d="M60 19 V30 M60 30 L24 46 M60 30 L60 46 M60 30 L96 46"/><circle class="n" cx="24" cy="50" r="5"/><circle class="n" cx="60" cy="50" r="5"/><circle class="n" cx="96" cy="50" r="5"/><circle class="p" cx="60" cy="19" r="3"/></svg><b>03</b><h3>Koordinatör + uzman agent'lar</h3><p>Merkez agent işi böler, uzmanlar yapar.</p></li>
+      <li class="panel"><svg class="ag-ik" viewBox="0 0 120 60" aria-hidden="true"><path class="l" d="M10 30 H44 M76 30 H110"/><path class="g" d="M44 8 V52 M76 8 V52"/><circle class="p" cx="10" cy="30" r="3"/></svg><b>04</b><h3>İnsan onayı</h3><p>Sen "devret" demeden sıradaki uzmana geçilmez.</p></li>
+    </ol>
+    <p style="margin-top:32px"><a class="btn btn-gold" href="ai-agent-nedir/">Daha fazlası: AI agent nedir?</a></p>
+  </div>
+</section>
+
+<section class="section" id="yollar" data-rail="Eğitimler" data-mood="mavi" data-rehber="Nereden başlayacağını sen seç.">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Üç yol, tek hedef: kabul alan proje.</h2>
+      <p class="lead">Kendi projenle birebir çalışmak, ekibini eğitmek ya da önce dinlemek. Nereden başlayacağını sen seç.</p>
+    </div>
+    <div class="doors urunler">
+      <article class="panel">
+        
+        <span class="tag">Birebir özel ders</span>
+        <h3>Kişiye özel 5 haftalık AI ile proje yazma eğitimi</h3>
+        <p class="fiyat"><b>25.000 TL + KDV</b></p>
+        <p>AI agent ekibiyle hibe projeni birebir derste yaz.</p>
+        <p class="kart-eylem"><a class="go" href="ab-proje-yazma-egitimi/">Programı gör</a><a class="btn btn-line btn-sm" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener">Görüşme iste</a><a class="wa-mini" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener" aria-label="Hilal'e WhatsApp'tan yaz"><span class="wa-halka" aria-hidden="true"></span><img src="assets/img/hilal-whatsapp-240.webp" alt="" width="48" height="48" loading="lazy"><span class="wa-rozet" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.4 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></span><span class="wa-etiket">WhatsApp'tan yaz</span></a></p>
+      </article>
+      <article class="panel">
+        
+        <span class="tag">Kurumsal</span>
+        <h3>Kurumlara özel eğitim</h3>
+        <p>Ekibinizi online ya da yüz yüze eğitiyoruz; sonunda en az 2 taslak proje.</p>
+        <p class="kart-eylem"><a class="go" href="kurumsal-ab-proje-egitimi/">Teklif iste</a><a class="btn btn-line btn-sm" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener">Görüşme iste</a><a class="wa-mini" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener" aria-label="Hilal'e WhatsApp'tan yaz"><span class="wa-halka" aria-hidden="true"></span><img src="assets/img/hilal-whatsapp-240.webp" alt="" width="48" height="48" loading="lazy"><span class="wa-rozet" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.4 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></span><span class="wa-etiket">WhatsApp'tan yaz</span></a></p>
+      </article>
+      <article class="panel">
+        
+        <span class="tag">Ücretsiz</span>
+        <h3>Webinarlar</h3>
+        <p>AI &amp; Projeler: her ay bir konu, bir konuk.</p>
+        <p class="kart-eylem"><a class="go" href="webinar-ab-proje-yazma/">Webinara katıl</a><a class="btn btn-line btn-sm" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener">Görüşme iste</a><a class="wa-mini" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener" aria-label="Hilal'e WhatsApp'tan yaz"><span class="wa-halka" aria-hidden="true"></span><img src="assets/img/hilal-whatsapp-240.webp" alt="" width="48" height="48" loading="lazy"><span class="wa-rozet" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.4 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></span><span class="wa-etiket">WhatsApp'tan yaz</span></a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section surface" id="yontem" data-rail="Yöntem" data-rehber="Yapay zeka bu mantığı hızlandırır; yerine geçmez.">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Fikirden başvuruya altı adım.</h2>
+      <p class="lead">PCM hakemlerin baktığı mantığı kurar; yapay zeka hızlandırır, yerine geçmez.</p>
+    </div>
+    <ol class="trace-steps">
+      <li><b>Çağrı</b><h4>Uygun çağrıyı bul</h4><p>Kurumuna ve fikrine uyan programı ve değerlendirme kriterlerini oku.</p></li>
+      <li><b>Problem</b><h4>Ana problemi tespit et</h4><p>Nedenleri ve sonuçlarıyla problem ağacını kur.</p></li>
+      <li><b>Analiz</b><h4>Analizleri yap</h4><p>Mevcut durum, paydaş, hedef ve strateji.</p></li>
+      <li><b>Çerçeve</b><h4>Mantıksal çerçeve</h4><p>Faaliyetler, sonuçlar, göstergeler, doğrulama kaynakları.</p></li>
+      <li><b>Bütçe</b><h4>Bütçe ve plan</h4><p>Faaliyetlerle tutarlı bütçe ve iş planı.</p></li>
+      <li><b>Başvuru</b><h4>Başvuru formu</h4><p>Kurulan temel üzerinden formun her sorusu.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="programlar" data-rail="Fonlar" data-mood="altin" data-rehber="Hangi fonun sana uygun olduğunu fon haritasında keşfet ya da HiBe AI Asistanı'na sor.">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Çalıştığımız programlar</h2>
+    </div>
+    <div class="kayan"><ul class="fund-names" aria-label="Fon programları">
+      <li>Erasmus+</li><li>Horizon Europe</li><li>IPA</li><li>Kalkınma Ajansları</li><li>Sivil Düşün</li><li>Dijital Avrupa</li><li>TÜBİTAK</li><li>Elçilik fonları</li><li>Birleşmiş Milletler</li><li>Dünya Bankası</li><li>KOSGEB</li>
+    </ul></div>
+    <div class="kayan" aria-hidden="true"><ul class="fund-names">
+      <li>KOSGEB</li><li>Dünya Bankası</li><li>Birleşmiş Milletler</li><li>Elçilik fonları</li><li>TÜBİTAK</li><li>Dijital Avrupa</li><li>Sivil Düşün</li><li>Kalkınma Ajansları</li><li>IPA</li><li>Horizon Europe</li><li>Erasmus+</li>
+    </ul></div>
+    <div class="radar" data-radar="3" hidden style="margin-top:44px"></div>
+    <p class="dim" style="margin-top:32px">Hangi fonun sana uygun olduğunu <a href="haberler/">fon haritasında</a> keşfet ya da <a href="https://hibe-ab-etkinlik.com" rel="noopener">HiBe AI Asistanı'na</a> sor.</p>
+  </div>
+</section>
+
+<section class="section surface" id="kimler" data-rail="Kimler için" data-mood="mavi" data-rehber="Proje hazırlama kapasitesini geliştirmek isteyen herkes için.">
+  <div class="wrap">
+    <div class="sec-head"><h2>Kimler için?</h2></div>
+    <div class="kt-izgara">
+      <button type="button" class="kt-kart panel" data-kitle="akademisyen" aria-haspopup="dialog"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40 32 26l26 14-26 14z"/><path d="M14 44v12c10 8 26 8 36 0V44"/><path d="M58 40v14"/></svg><h3>Akademisyenler ve gençler</h3><p>AB projeleri alanında uzmanlaşmak isteyen öğretim üyeleri ve üniversite öğrencileri.</p><span class="kt-git">Ayrıntı</span></button>
+      <button type="button" class="kt-kart panel" data-kitle="kamu" aria-haspopup="dialog"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 54h52M10 54V30M22 54V30M42 54V30M54 54V30M4 30h56L32 12z"/></svg><h3>Kamu, dernek ve vakıf çalışanları</h3><p>Kurumların AB proje birimlerinde çalışanlar ya da çalışmak isteyenler.</p><span class="kt-git">Ayrıntı</span></button>
+      <button type="button" class="kt-kart panel" data-kitle="girisimci" aria-haspopup="dialog"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8c10 8 14 20 8 34H24C18 28 22 16 32 8z"/><circle cx="32" cy="26" r="4"/><path d="M24 42l-6 10 8-2M40 42l6 10-8-2"/></svg><h3>Girişimciler</h3><p>İlgili kurumlardan hibe alıp iş kurmak ya da büyütmek isteyenler.</p><span class="kt-git">Ayrıntı</span></button>
+      <button type="button" class="kt-kart panel" data-kitle="yerel" aria-haspopup="dialog"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 56V34h12v22M20 56V18h14v38M36 56V28h12v28M50 56V38h8v18M4 56h56"/><path d="M24 24h6M24 32h6M24 40h6"/></svg><h3>Yerel yönetimler</h3><p>Belediyeler ve yerel yönetimlerde proje geliştirenler, yönetici olmak isteyenler.</p><span class="kt-git">Ayrıntı</span></button>
+      <button type="button" class="kt-kart panel" data-kitle="danisman" aria-haspopup="dialog"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="22" r="8"/><path d="M14 56c0-12 8-18 18-18s18 6 18 18"/><path d="M44 12l6-4M48 20h8"/></svg><h3>Danışman olmak isteyenler</h3><p>Proje danışmanlığı yapmak ve kendi işini kurmak isteyenler.</p><span class="kt-git">Ayrıntı</span></button>
+      <button type="button" class="kt-kart panel" data-kitle="kisisel" aria-haspopup="dialog"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 18v14l9 6"/><path d="M32 6v4M58 32h-4"/></svg><h3>Kişisel gelişim</h3><p>Proje hazırlama kapasitesini geliştirmek isteyen herkes.</p><span class="kt-git">Ayrıntı</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="neden" data-rail="Neden biz" data-rehber="Hiç proje deneyimi olmayanlar için de tasarlandı: yalın, katılımcı dostu, adım adım.">
+  <div class="wrap">
+    <div class="sec-head"><h2>Neden AB Etkinlik?</h2></div>
+    <div class="nd-izgara">
+      <button type="button" class="nd-karo panel" aria-expanded="false"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 50l14-14 8 8 14-18 12 12"/><path d="M8 56h48M8 12v44"/></svg><h3>Uygulamalı</h3><p class="nd-ac">Teori değil uygulama: kendi projen ya da daha önce AB&#x27;ye sunulmuş proje örnekleri üzerinde çalışıyoruz.</p></button>
+      <button type="button" class="nd-karo panel" aria-expanded="false"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="32" rx="4"/><path d="M26 28h12M26 36h8M32 8v8M32 48v8M8 32h8M48 32h8"/></svg><b class="nd-say" data-sayac="2023" data-grup="0">2023</b><h3>Yapay zeka destekli</h3><p class="nd-ac">2023&#x27;ten beri yapay zekayı proje yazımına entegre ediyoruz; kendi HiBe AI Asistanımızla çalışıyoruz.</p></button>
+      <button type="button" class="nd-karo panel" aria-expanded="false"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="24" r="8"/><circle cx="44" cy="30" r="6"/><path d="M8 54c0-10 6-16 14-16s14 6 14 16M36 54c0-8 4-12 10-12s10 4 10 12"/></svg><h3>Ücretsiz mentörlük</h3><p class="nd-ac">Eğitim sırasında ve sonrasında, başvuruya hazırlanan projelerin yanındayız.</p></button>
+      <button type="button" class="nd-karo panel" aria-expanded="false"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l6 14 15 2-11 10 3 15-13-8-13 8 3-15L11 24l15-2z"/></svg><b class="nd-say" data-sayac="2008" data-grup="0">2008</b><h3>Deneyimli kadro</h3><p class="nd-ac">Eğitmenlerimiz anlattıkları programlarda danışmanlık yapmış, rehberlerdeki güncellemelere hâkim uzmanlar.</p></button>
+      <button type="button" class="nd-karo panel" aria-expanded="false"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 52h12V40h12V28h12V16h8"/><circle cx="54" cy="16" r="3"/></svg><h3>Kolay anlaşılır</h3><p class="nd-ac">Hiç proje deneyimi olmayanlar için de tasarlandı: yalın, katılımcı dostu, adım adım.</p></button>
+      <button type="button" class="nd-karo panel" aria-expanded="false"><svg class="kt-ik" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M22 33l7 7 14-15"/></svg><h3>Güncel ve doğru</h3><p class="nd-ac">Bilgiler güncel çağrılar ve rehberler doğrultusunda veriliyor.</p></button>
+    </div>
+    <ul class="nd-sayilar"><li><strong data-sayac="5" data-ondalik="1">5,0</strong>105 Google yorumu</li><li><strong data-sayac="20">20</strong>fon merkezi haritada</li><li><strong><span data-sayac="2008" data-grup="0">2008</span></strong>'den beri</li></ul>
+  </div>
+</section>
+
+<section class="section surface" id="yorumlar" data-rail="Yorumlar" data-mood="altin" data-rehber="5,0 puan, 105 Google yorumu.">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Katılımcılar ne diyor?</h2>
+    </div>
+    <p class="rating"><strong>5,0</strong> 105 Google yorumu</p>
+    <div class="quotes" data-duvar>
+      <figure class="panel">
+        <blockquote>“AB Proje Yazma Kampı eğitimi almış olduğum en iyi PCM eğitimiydi.”</blockquote>
+        <figcaption><b>Nilay Aldemir</b><span>KOSGEB Eğitmeni</span></figcaption>
+      </figure>
+      <figure class="panel">
+        <blockquote>“Doğru adresi seçtiğim için kendime de teşekkür ederim.”</blockquote>
+        <figcaption><b>Murat Urhan</b><span>Denizli Valiliği Proje Koordinatörü</span></figcaption>
+      </figure>
+      <figure class="panel">
+        <blockquote>“Öncelikle yapılan eğitimin bu kadar açık, net, eğlenceli ve anlaşılır olması kesinlikle mükemmeldi.”</blockquote>
+        <figcaption><b>Hasene Gündoğdu</b><span>İngilizce Öğretmeni</span></figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:28px"><a href="testimonials/">Bütün yorumları oku</a></p>
+  </div>
+</section>
+
+<section class="section" id="egitmen" data-rail="Eğitmen" data-mood="mavi" data-rehber="Felsefenin sorgulama ruhunu teknoloji ve proje yönetimiyle harmanlamayı seviyorum.">
+  <div class="wrap">
+    <div class="person">
+      <div class="holo">
+        <div class="holo-isik" aria-hidden="true"></div>
+        <div class="holo-halka" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="h3" cx="100" cy="100" r="97"/><circle class="h1" cx="100" cy="100" r="90"/><circle class="h2" cx="100" cy="100" r="82"/><g class="yg" data-yildizlar="100 100 97"></g></svg></div>
+        <img class="holo-foto" src="assets/hilal-baktas-kesik.webp" alt="Hilal Baktaş" width="605" height="1049" loading="lazy">
+        <div class="holo-tara" aria-hidden="true"></div>
+        <div class="holo-zemin" aria-hidden="true"></div>
+        <div class="holo-katman" aria-hidden="true"></div>
+        <p class="holo-ad"><b>Hibe AI Asistanı</b> <span>eğitmen: Hilal Baktaş</span></p>
+        <ul class="holo-chip" aria-label="Eğitmen Hilal Baktaş hakkında"><li>GlobalB kurucu ortağı</li><li>AB proje uzmanı</li><li>2008'den bu yana</li><li>İTÜ misafir öğretim üyesi</li></ul>
+      </div>
+
+      <div>
+        <div class="sec-head"><h2>Hilal Baktaş</h2></div>
+        <p class="role">GlobalB kurucu ortağı, AB proje uzmanı</p>
+        <p>2008'den bu yana AB projeleri alanında danışman ve eğitmen.</p>
+        <details class="ay"><summary>Ayrıntı</summary><p>2008'den bu yana Erasmus+, Horizon Europe, IPA ve COSME programlarında danışmanlık ve eğitmenlik yapıyor. Türkiye'nin dört bir yanından akademisyenlere, STK'lara ve KOBİ'lere AB proje yazmayı öğretiyor. İTÜ'de misafir öğretim üyesi.</p></details>
+        <blockquote>“Felsefenin sorgulama ruhunu teknoloji ve proje yönetimiyle harmanlamayı seviyorum.”</blockquote>
+        <a class="btn btn-line" href="hakkimizda/">Hakkımızda</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section surface" id="baslayalim" data-rail="Başla" data-mood="altin" data-rehber="Kısa bir görüşmede fikrini, kurumunu ve uygun çağrıları konuşuyoruz.">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="sec-head" style="margin:0">
+        <h2>Projen hangi fona uyar? Birlikte bakalım.</h2>
+        <p class="lead">Kısa bir görüşmede fikrini, kurumunu ve uygun çağrıları konuşuyoruz.</p>
+      </div>
+      <a class="wa-kart panel" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener"><span class="wa-av"><img src="assets/img/hilal-whatsapp.webp" alt="" width="84" height="84" loading="lazy"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.4 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></span><span class="wa-yazi"><b>Hilal ile WhatsApp'tan görüş</b><small>WhatsApp Business'tan yaz</small></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brandline">
+        <img src="assets/ab-etkinlik-logo.png" alt="AB Etkinlik" width="84" height="71" loading="lazy">
+        <p>2008'den bu yana AB ve diğer hibe programları için proje yazıyor, yazmayı öğretiyoruz.</p>
+      </div>
+      <div>
+        <h3>Eğitimler</h3>
+        <ul>
+          <li><a href="ab-proje-yazma-egitimi/">Birebir AB proje yazma</a></li>
+          <li><a href="kurumsal-ab-proje-egitimi/">Kurumlara özel eğitim</a></li>
+          <li><a href="webinar-ab-proje-yazma/">AI &amp; Projeler webinarları</a></li>
+          <li><a href="https://hibe-ab-etkinlik.com" rel="noopener">HiBe AI Asistanı</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>AB Etkinlik</h3>
+        <ul>
+          <li><a href="haberler/">Fon haritası</a></li>
+          <li><a href="hakkimizda/">Hakkımızda</a></li>
+          <li><a href="testimonials/">Katılımcı yorumları</a></li>
+          <li><a href="https://uphbacademy.com.tr" rel="noopener">UP-HB Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>İletişim</h3>
+        <ul>
+          <li><a href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." rel="noopener" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:abetkinlikglobalb@gmail.com">abetkinlikglobalb@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/ab_etkinlik/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/hilalbaktas/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@hilal_baktas" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-line">AB Etkinlik bir <a href="https://globalbcompany.com" rel="noopener">GlobalB A.Ş.</a> markasıdır. Fulya Elit Plaza No: 6-1, İç Kapı No: 16, Beşiktaş, İstanbul. <a href="gizlilik/">Gizlilik ve çerez politikası</a> · <a href="mesafelisatissozlesmesi/">Mesafeli satış sözleşmesi</a></p>
+  </div>
+</footer>
+
+<aside class="rehber" aria-label="Hibe AI Asistanı">
+  <button class="rehber-dugme" type="button" aria-expanded="false" aria-controls="hibe-panel" aria-haspopup="dialog" aria-label="HiBe AI Asistanını aç">
+    <span class="rehber-halka" aria-hidden="true"></span>
+    <img class="rehber-yuz" src="assets/img/hilal-yari-robot.webp" alt="" width="64" height="64" loading="lazy">
+    <img class="rehber-logo" src="assets/ab-etkinlik-logo.png" alt="" width="26" height="22" loading="lazy">
+  </button>
+</aside>
+
+<section class="hibe-panel" id="hibe-panel" role="dialog" aria-modal="true" aria-labelledby="hibe-baslik" hidden>
+  <header class="hibe-ust">
+    <img src="assets/img/hilal-yari-robot.webp" alt="" width="46" height="46" loading="lazy">
+    <div class="hibe-kim"><h2 id="hibe-baslik">HiBe AI Asistanı</h2><span>eğitmen: Hilal Baktaş</span></div>
+    <a class="hibe-yeni" href="https://hibe-ab-etkinlik.com" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+    <button class="hibe-x" type="button" aria-label="Asistan panelini kapat">Esc</button>
+  </header>
+  <p class="rehber-metin" aria-live="polite"></p>
+  <div class="hibe-govde">
+    <div class="hibe-yukle"><img src="assets/img/hilal-yari-robot.webp" alt="" width="96" height="96"><span>bağlanıyor…</span></div>
+    <p class="hibe-hata" hidden>Asistan şu an açılamadı. <a href="https://hibe-ab-etkinlik.com" target="_blank" rel="noopener">Yeni sekmede deneyin ↗</a></p>
+  </div>
+  <p class="hibe-not">Kişisel bilgi paylaşmayın.</p>
+  <span class="hibe-tara" aria-hidden="true"></span>
+</section>
+
+
+<a class="wa-mini wa-yuvarlak" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener" aria-label="Hilal'e WhatsApp'tan yaz"><span class="wa-halka" aria-hidden="true"></span><img src="assets/img/hilal-whatsapp-240.webp" alt="" width="64" height="64" loading="lazy"><span class="wa-rozet" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.4 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></span><span class="wa-etiket">WhatsApp'tan yaz</span></a>
+
+<script defer src="js/vendor/three.min.js?v=7"></script>
+<script defer src="data/ayar.js?v=7"></script>
+<script defer src="data/yorumlar.js?v=7"></script>
+<script defer src="data/komutlar.js?v=7"></script>
+<script defer src="data/rehber.js?v=7"></script>
+<script defer src="data/cagrilar.js?v=7"></script>
+<script defer src="data/kara-noktalari.js?v=7"></script>
+<script defer src="data/kiyilar.js?v=7"></script>
+<script defer src="data/fonlar.js?v=7"></script>
+<script defer src="data/avrupa-noktalari.js?v=7"></script>
+<script defer src="js/site.js?v=7"></script>
+<script defer src="js/sahne.js?v=7"></script>
+</body>
+</html>

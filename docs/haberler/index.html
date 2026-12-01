@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fon Haritası: AB&#x27;den Global Hibelere Proje Fırsatları Rehberi | AB Etkinlik</title>
+<meta name="description" content="IPA, Erasmus+, Horizon Europe, Kalkınma Ajansları, elçilik ve vakıf fonları: Türkiye&#x27;den başvurulabilen hibe programlarının rehberi.">
+<link rel="canonical" href="https://www.ab-etkinlik.com/haberler/">
+<meta name="theme-color" content="#020A24">
+<link rel="icon" href="../assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="AB Etkinlik">
+<meta property="og:title" content="Fon haritası: AB&#x27;den global hibelere proje fırsatları">
+<meta property="og:description" content="IPA, Erasmus+, Horizon Europe, Kalkınma Ajansları, elçilik ve vakıf fonları: Türkiye&#x27;den başvurulabilen hibe programlarının rehberi.">
+<meta property="og:url" content="https://www.ab-etkinlik.com/haberler/">
+<meta property="og:image" content="https://www.ab-etkinlik.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<script>(function(d){d.className="js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?" reduce":"")})(document.documentElement)</script>
+<link rel="stylesheet" href="../css/site.css?v=7">
+</head>
+<body data-kok="../" data-sayfa="haberler" data-mood="mavi">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<div class="sahne" aria-hidden="true"><canvas id="sahne"></canvas></div>
+<div class="film-grain" aria-hidden="true"></div>
+<canvas id="iz" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <a class="brand" href="../" aria-label="AB Etkinlik ana sayfa"><img src="../assets/ab-etkinlik-logo.png" alt="AB Etkinlik" width="58" height="49"></a>
+  <div class="hud-tele" aria-hidden="true">
+    <span class="tele-dot"></span><span class="tele-ad">Görev kontrol</span>
+    <span class="tele-saat" data-saat="Europe/Istanbul">İST --:--</span>
+    <span class="tele-saat" data-saat="Europe/Brussels">BRÜ --:--</span>
+  </div>
+  <nav class="hud-nav" id="ana-menu" aria-label="Ana menü">
+    <ol>
+      <li><a href="../ab-proje-yazma-egitimi/"><i>01</i>Birebir eğitim</a></li>
+      <li><a href="../ai-agent-nedir/"><i>02</i>AI agent</a></li>
+      <li><a href="../kurumsal-ab-proje-egitimi/"><i>03</i>Kurumsal</a></li>
+      <li><a href="../webinar-ab-proje-yazma/"><i>04</i>Webinar</a></li>
+      <li><a href="../haberler/" aria-current="page"><i>05</i>Fon haritası</a></li>
+      <li><a href="../hakkimizda/"><i>06</i>Hakkımızda</a></li>
+      <li><a href="../iletisim/"><i>07</i>İletişim</a></li>
+    </ol>
+  </nav>
+  <div class="hud-eylem">
+    <button class="ses-btn" type="button" aria-pressed="false" aria-label="Ambient sesi aç"><span class="ses-ikon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ses-yazi">Ses</span></button>
+    <button class="kmd-btn" type="button" aria-haspopup="dialog" aria-controls="kmd" aria-label="Komut paletini aç"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 12.7 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="kmd-yazi">Komut</span><span class="kmd-yazi-m">Menü</span><kbd>⌘K</kbd></button>
+    <a class="btn btn-gold btn-sm hud-cta" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener"><img class="gor-av" src="../assets/img/hilal-whatsapp-240.webp" alt="" width="28" height="28">Görüşme iste</a>
+  </div>
+  <div class="hud-ilerleme" aria-hidden="true"><i></i></div>
+</header>
+
+<div class="kmd" id="kmd" role="dialog" aria-modal="true" aria-label="Komut paleti" hidden>
+  <div class="kmd-ort" data-kapat></div>
+  <div class="kmd-kutu">
+    <div class="kmd-ust">
+      <span class="kmd-isaret" aria-hidden="true">&gt;_</span>
+      <input class="kmd-input" type="text" role="combobox" aria-expanded="true" aria-controls="kmd-liste" aria-autocomplete="list" placeholder="Ara: sayfa, eğitim, fon…" autocomplete="off" spellcheck="false" aria-label="Komut ara">
+      <button class="kmd-x" type="button" data-kapat aria-label="Kapat">Esc</button>
+    </div>
+    <div class="kmd-liste" id="kmd-liste" role="listbox" aria-label="Sonuçlar"></div>
+    <div class="kmd-alt" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> git</span><span><kbd>Esc</kbd> kapat</span><span class="kmd-say"></span></div>
+  </div>
+</div>
+
+<div class="rail" aria-hidden="false"><div class="rail-fill"></div><ol aria-label="Bu sayfadaki bölümler"></ol></div>
+
+<main id="icerik">
+<section class="hero page-hero doku" id="giris" data-rail="Giriş">
+  <div class="wrap">
+    <div class="hero-grid vis-genis">
+      <div>
+        <p class="kicker">Proje fırsatları rehberi</p>
+        <h1>AB'den global hibelere fon haritası</h1>
+        <p class="lead">Projeler; eğitimden sağlığa, teknolojiden çevreye, bir sorunu çözmek ve somut sonuç üretmek için kurulur. En önemli ayakları ise finansmandır. Türkiye'den başvurulabilen fon kaynaklarını burada topluyoruz.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="https://hibe-ab-etkinlik.com" rel="noopener" data-asistan-panel>HiBe AI Asistanı'na sor</a>
+          <a class="btn btn-line" href="#ipa">IPA rehberiyle başla</a>
+        </div>
+      </div>
+      <div class="hero-vis" data-hero="fon"><canvas role="img" aria-label="Fon programları takımyıldız haritası: her program bir yıldız kümesi; üzerine gelince adı görünür, tıklayınca sayfadaki bölüme gider. Aynı liste aşağıdaki dizinde yazıyla da var."></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="section surface doku" id="dizin" data-rail="Dizin" data-mood="altin" data-rehber="Altın çerçeveli olanların rehber yazısı hazır. Diğerlerinin yazıları hazırlanıyor.">
+  <div class="wrap">
+    <div class="radar" data-radar="5" hidden></div>
+    <div class="sec-head">
+      <h2>Fon kaynakları</h2>
+      <p class="lead">Altın çerçeveli olanların rehber yazısı hazır. Diğerlerinin yazıları hazırlanıyor; o zamana kadar HiBe AI Asistanı'na sorabilirsin.</p>
+    </div>
+    <p class="layer-title">Avrupa Birliği</p>
+    <div class="fund-index">
+      <a href="#ipa">IPA <small>Rehberi oku</small></a>
+      <a href="#erasmus">Erasmus+ <small>Rehberi oku</small></a>
+      <div>Horizon Europe <small>Hazırlanıyor</small></div>
+      <div>COSME <small>Hazırlanıyor</small></div>
+      <div>IPARD <small>Hazırlanıyor</small></div>
+      <div>Avrupa Dayanışma Programı <small>Hazırlanıyor</small></div>
+      <div>Yaratıcı Avrupa <small>Hazırlanıyor</small></div>
+      <div>Dijital Avrupa <small>Hazırlanıyor</small></div>
+      <div>Sınır Ötesi İşbirliği <small>Hazırlanıyor</small></div>
+      <div>Sivil Düşün <small>Hazırlanıyor</small></div>
+    </div>
+    <p class="layer-title">Türkiye</p>
+    <div class="fund-index">
+      <div>Kalkınma Ajansları <small>Hazırlanıyor</small></div>
+      <div>Ulusal fonlar <small>Hazırlanıyor</small></div>
+      <div>STGM destekleri <small>Hazırlanıyor</small></div>
+    </div>
+    <p class="layer-title">Dünya ve vakıflar</p>
+    <div class="fund-index">
+      <div>Birleşmiş Milletler <small>Hazırlanıyor</small></div>
+      <div>Elçilik fonları <small>Hazırlanıyor</small></div>
+      <div>Anna Lindh Vakfı <small>Hazırlanıyor</small></div>
+      <div>Rosa Luxemburg Vakfı <small>Hazırlanıyor</small></div>
+      <div>Vakıf fonları <small>Hazırlanıyor</small></div>
+      <div>Blockchain projeleri <small>Hazırlanıyor</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ipa" data-rail="IPA" data-mood="mavi" data-rehber="IPA, Türkiye'nin Avrupa Birliği'ne üyelik sürecinde uyum sağlamasına katkı sunmak için oluşturulan bir finansman programıdır.">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>IPA: Katılım Öncesi Mali Yardım Aracı</h2>
+    </div>
+    <div class="article">
+      <p>IPA, Türkiye'nin Avrupa Birliği'ne üyelik sürecinde uyum sağlamasına ve çeşitli alanlarda gelişmesine katkı sunmak için oluşturulan bir finansman programıdır. Aday ve potansiyel aday ülkelerin AB'ye uyum sürecini hızlandırmayı ve AB standartlarına uygun reformları teşvik etmeyi amaçlar. Ekonomik ve sosyal kalkınmadan altyapı projelerine kadar geniş bir yelpazede finansman sağlar.</p>
+      <h3>Dört pencere, tematik öncelikler</h3>
+    </div>
+    <div class="windows">
+      <div class="panel"><h4>Pencere 1: Hukukun üstünlüğü, temel haklar ve demokrasi</h4>
+        <ul><li>Yargı</li><li>Yolsuzlukla mücadele</li><li>Örgütlü suçla mücadele ve güvenlik</li><li>Göç ve sınır yönetimi</li><li>Temel haklar</li><li>Demokrasi</li><li>Sivil toplum</li></ul></div>
+      <div class="panel"><h4>Pencere 2: İyi yönetişim, AB müktesebatına uyum, iyi komşuluk ve stratejik iletişim</h4>
+        <ul><li>İyi yönetişim</li><li>İdari kapasite ve AB müktesebatına uyum</li><li>İyi komşuluk ilişkileri ve uzlaşma</li><li>Stratejik iletişim, izleme, değerlendirme ve iletişim faaliyetleri</li></ul></div>
+      <div class="panel"><h4>Pencere 3: Yeşil gündem ve sürdürülebilir bağlantısallık</h4>
+        <ul><li>Çevre ve iklim değişikliği</li><li>Ulaştırma, dijital ekonomi ve toplum, enerji</li></ul></div>
+      <div class="panel"><h4>Pencere 4: Rekabetçilik ve kapsayıcı büyüme</h4>
+        <ul><li>Eğitim, istihdam, sosyal koruma, kapsayıcılık ve sağlık</li><li>Özel sektörün gelişimi, ticaret, araştırma ve yenilik</li><li>Tarım ve kırsal kalkınma</li><li>Balıkçılık</li></ul></div>
+    </div>
+    <details class="ay"><summary>Rehberi oku</summary><div class="article">
+      <h3>Fonu veren kurumlar</h3>
+      <ul>
+        <li><b>T.C. Dışişleri Bakanlığı Avrupa Birliği Başkanlığı:</b> IPA programını yürütür, fonları dağıtır ve çağrı açar.</li>
+        <li><b>Merkezi Finans ve İhale Birimi (MFİB):</b> AB fonlarının yönetimi, ihale ve finansman süreçlerini yürütür.</li>
+        <li><b>İlgili bakanlıklar:</b> Tarım ve Orman Bakanlığı (IPARD), Çevre, Şehircilik ve İklim Değişikliği Bakanlığı gibi kurumlar kendi alanlarında çağrı açar.</li>
+      </ul>
+      <h3>Kimler başvurabilir?</h3>
+      <ul>
+        <li><b>Kamu kurumları:</b> bakanlıklar, yerel yönetimler ve kalkınma ajansları</li>
+        <li><b>Üniversiteler ve araştırma kurumları:</b> eğitim, araştırma ve yenilik projelerinde</li>
+        <li><b>Özel sektör ve KOBİ'ler:</b> bölgesel kalkınma, yenilik ve üretim modernizasyonunda</li>
+        <li><b>Sivil toplum kuruluşları:</b> toplumsal kalkınma, çevre koruma ve sosyal içermede</li>
+        <li><b>Kırsal kalkınma ve tarım kuruluşları:</b> IPARD kapsamında</li>
+      </ul>
+      <h3>Türkiye için önemi</h3>
+      <p>IPA fonları, üyelik sürecinde gereken reformlar ve toplumun farklı kesimlerinin kalkınması için hayati önemde. Özellikle daha az gelişmiş bölgelerde altyapı, çevre koruma ve sosyal kalkınma projeleri IPA ile finanse edildi; eğitim ve istihdam projeleri gençlerin ve kadınların iş gücüne katılımında önemli rol oynadı.</p>
+      <h3>Faydalı bağlantılar</h3>
+      <ul>
+        <li><a href="https://ipa.gov.tr/" rel="noopener">ipa.gov.tr</a></li>
+        <li><a href="https://www.cfcu.gov.tr/tr/grant-page" rel="noopener">Bugüne kadar yapılmış projeler (MFİB)</a></li>
+        <li><a href="https://www.ab.gov.tr/guncel-hibeler_50801.html" rel="noopener">Güncel hibe çağrıları (AB Başkanlığı)</a></li>
+        <li><a href="https://medium.com/@hilallib" rel="noopener">Yazıların ayrıntılı hâlleri Medium'da</a></li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+<section class="section surface" id="erasmus" data-rail="Erasmus+" data-rehber="Avrupa ile ortak proje yürütmek isteyen eğitim kurumları için en uygun AB programı.">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Erasmus+</h2>
+      <p class="lead">Eğitim, öğretim, gençlik ve spor alanlarında hareketliliği ve iş birliğini destekleyen AB programı. Türkiye 2002'den bu yana katılıyor.</p>
+    </div>
+    <details class="ay"><summary>Rehberi oku</summary><div class="article">
+      <p>Erasmus+, gençlere, öğretmenlere, akademisyenlere, kısaca eğitime gönül veren herkese yurt dışında öğrenme, farklı kültürleri tanıma ve Avrupa ile ortak projeler yürütme fırsatı sunuyor. Avrupa ile ortak proje yürütmek isteyen eğitim kurumları için en uygun AB programı.</p>
+      <h3>Projelerin olmazsa olmaz kazanımları</h3>
+      <ul class="chips">
+        <li>Kültürlerarası diyalog</li><li>Çok dillilik</li><li>Ön yargıları kırmak</li><li>Hoşgörü ortamı</li>
+        <li>Aktif vatandaşlık</li><li>Avrupa vatandaşlığı bilinci</li><li>Çok kültürlülük</li><li>Dil gelişimi</li>
+      </ul>
+      <h3>Kısa tarihçe</h3>
+      <p>1989'da Berlin Duvarı'nın yıkılmasından sonra Avrupa'da gençlerin hareketlilik projeleriyle dayanışması, ön yargıların kırılması ve demokratik hayata katılımı öne çıktı. Hayat Boyu Öğrenme ve Gençlik programları (Comenius, Grundtvig, Erasmus, Leonardo da Vinci) 2014'ten bu yana Erasmus+ adıyla sürüyor; bu ad 2027'ye kadar kullanılacak.</p>
+      <h3>Ana eylem alanları</h3>
+      <p>KA1, KA2 ve KA3; bunların yanında merkezi projeler, spor projeleri ve Avrupa Dayanışma Programı.</p>
+      <h3>KA1: bireylerin öğrenme hareketliliği</h3>
+      <p>KA1 projeleri bireylere uluslararası deneyim sunar: yurt dışında eğitim, staj, kurs ve iş başı gözlem. Erasmus+'ın en popüler bileşenidir ve Türkiye'de yoğun ilgi görür.</p>
+    </div></details>
+    <table class="ka-table" style="max-width:900px">
+      <thead><tr><th>Alan</th><th>Hedef kitle</th><th>Proje türleri</th></tr></thead>
+      <tbody>
+        <tr><td>Okul eğitimi (KA122-SCH)</td><td>Öğretmenler, okul personeli</td><td>Kurs ve eğitimler, iş başı gözlem, öğretmenlik görevlendirmeleri</td></tr>
+        <tr><td>Mesleki eğitim (KA122-VET)</td><td>Mesleki eğitim öğrencileri, çıraklar, personel</td><td>Staj programları, mesleki gelişim kursları</td></tr>
+        <tr><td>Yetişkin eğitimi (KA122-ADU)</td><td>Yetişkin eğitimi personeli</td><td>Kurslar, eğitimler, iş başı gözlem</td></tr>
+        <tr><td>Yükseköğretim (KA171-HED)</td><td>Üniversite öğrencileri, akademik ve idari personel</td><td>Öğrenci değişimi, staj, personel hareketliliği</td></tr>
+        <tr><td>Gençlik (KA152-YOU)</td><td>13–30 yaş gençler, gençlik çalışanları</td><td>Gençlik değişimleri, gençlik çalışanlarının hareketliliği</td></tr>
+      </tbody>
+    </table>
+    <details class="ay"><summary>Rehberi oku</summary><div class="article">
+      <h3>Önemli platformlar</h3>
+      <ul class="chips">
+        <li>School Education Gateway</li><li>EPALE</li><li>European Youth Portal</li><li>eTwinning</li><li>SALTO-Youth</li><li>Proje Sonuçları Platformu</li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+<section class="section" id="devam" data-rail="Devam">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="sec-head" style="margin:0">
+        <h2>Fonu bulduk, ya proje?</h2>
+        <p class="lead">Seçtiğin programa uygun projeyi birlikte yazalım.</p>
+      </div>
+      <a class="btn btn-gold" href="../ab-proje-yazma-egitimi/">Birebir programı incele</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brandline">
+        <img src="../assets/ab-etkinlik-logo.png" alt="AB Etkinlik" width="84" height="71" loading="lazy">
+        <p>2008'den bu yana AB ve diğer hibe programları için proje yazıyor, yazmayı öğretiyoruz.</p>
+      </div>
+      <div>
+        <h3>Eğitimler</h3>
+        <ul>
+          <li><a href="../ab-proje-yazma-egitimi/">Birebir AB proje yazma</a></li>
+          <li><a href="../kurumsal-ab-proje-egitimi/">Kurumlara özel eğitim</a></li>
+          <li><a href="../webinar-ab-proje-yazma/">AI &amp; Projeler webinarları</a></li>
+          <li><a href="https://hibe-ab-etkinlik.com" rel="noopener">HiBe AI Asistanı</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>AB Etkinlik</h3>
+        <ul>
+          <li><a href="../haberler/">Fon haritası</a></li>
+          <li><a href="../hakkimizda/">Hakkımızda</a></li>
+          <li><a href="../testimonials/">Katılımcı yorumları</a></li>
+          <li><a href="https://uphbacademy.com.tr" rel="noopener">UP-HB Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>İletişim</h3>
+        <ul>
+          <li><a href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." rel="noopener" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:abetkinlikglobalb@gmail.com">abetkinlikglobalb@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/ab_etkinlik/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/hilalbaktas/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@hilal_baktas" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-line">AB Etkinlik bir <a href="https://globalbcompany.com" rel="noopener">GlobalB A.Ş.</a> markasıdır. Fulya Elit Plaza No: 6-1, İç Kapı No: 16, Beşiktaş, İstanbul. <a href="../gizlilik/">Gizlilik ve çerez politikası</a> · <a href="../mesafelisatissozlesmesi/">Mesafeli satış sözleşmesi</a></p>
+  </div>
+</footer>
+
+<aside class="rehber" aria-label="Hibe AI Asistanı">
+  <button class="rehber-dugme" type="button" aria-expanded="false" aria-controls="hibe-panel" aria-haspopup="dialog" aria-label="HiBe AI Asistanını aç">
+    <span class="rehber-halka" aria-hidden="true"></span>
+    <img class="rehber-yuz" src="../assets/img/hilal-yari-robot.webp" alt="" width="64" height="64" loading="lazy">
+    <img class="rehber-logo" src="../assets/ab-etkinlik-logo.png" alt="" width="26" height="22" loading="lazy">
+  </button>
+</aside>
+
+<section class="hibe-panel" id="hibe-panel" role="dialog" aria-modal="true" aria-labelledby="hibe-baslik" hidden>
+  <header class="hibe-ust">
+    <img src="../assets/img/hilal-yari-robot.webp" alt="" width="46" height="46" loading="lazy">
+    <div class="hibe-kim"><h2 id="hibe-baslik">HiBe AI Asistanı</h2><span>eğitmen: Hilal Baktaş</span></div>
+    <a class="hibe-yeni" href="https://hibe-ab-etkinlik.com" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+    <button class="hibe-x" type="button" aria-label="Asistan panelini kapat">Esc</button>
+  </header>
+  <p class="rehber-metin" aria-live="polite"></p>
+  <div class="hibe-govde">
+    <div class="hibe-yukle"><img src="../assets/img/hilal-yari-robot.webp" alt="" width="96" height="96"><span>bağlanıyor…</span></div>
+    <p class="hibe-hata" hidden>Asistan şu an açılamadı. <a href="https://hibe-ab-etkinlik.com" target="_blank" rel="noopener">Yeni sekmede deneyin ↗</a></p>
+  </div>
+  <p class="hibe-not">Kişisel bilgi paylaşmayın.</p>
+  <span class="hibe-tara" aria-hidden="true"></span>
+</section>
+
+
+<a class="wa-mini wa-yuvarlak" href="https://wa.me/905324363068?text=Merhaba%20Hilal%20Han%C4%B1m%2C%20AI%20agent%20ile%20hibe%2FAB%20proje%20e%C4%9Fitimi%20%28birebir%20%C3%B6zel%20ders%29%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum." target="_blank" rel="noopener" aria-label="Hilal'e WhatsApp'tan yaz"><span class="wa-halka" aria-hidden="true"></span><img src="../assets/img/hilal-whatsapp-240.webp" alt="" width="64" height="64" loading="lazy"><span class="wa-rozet" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.4 14.6c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></span><span class="wa-etiket">WhatsApp'tan yaz</span></a>
+
+<script defer src="../js/vendor/three.min.js?v=7"></script>
+<script defer src="../data/ayar.js?v=7"></script>
+<script defer src="../data/yorumlar.js?v=7"></script>
+<script defer src="../data/komutlar.js?v=7"></script>
+<script defer src="../data/rehber.js?v=7"></script>
+<script defer src="../data/cagrilar.js?v=7"></script>
+<script defer src="../js/site.js?v=7"></script>
+<script defer src="../js/sahne.js?v=7"></script>
+<script defer src="../js/hero.js?v=7"></script>
+</body>
+</html>
