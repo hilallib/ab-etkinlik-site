@@ -654,7 +654,7 @@
     if (!reduce) figs.forEach(function (f) { iz.appendChild(kart(f, true)); });
     kutu.parentNode.insertBefore(duvar, kutu); kutu.classList.add("sr"); kutu.setAttribute("aria-hidden", "true");
     var g = (window.SITE || {}).googleYorumUrl;
-    if (g) { var a = D.createElement("a"); a.href = g; a.rel = "noopener"; a.target = "_blank"; a.className = "yo-google"; a.textContent = "Google'da gör"; duvar.parentNode.insertBefore(a, duvar.nextSibling); }
+    if (g) { var a = D.createElement("a"); a.href = g; a.rel = "noopener"; a.target = "_blank"; a.className = "yo-google"; a.textContent = "★ Google'daki yorumlarımızı gör"; duvar.parentNode.insertBefore(a, duvar.nextSibling); }
   });
 })();
 
