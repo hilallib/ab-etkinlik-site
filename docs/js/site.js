@@ -767,3 +767,6 @@
   var t = D.createElement("a"); t.className = "uphb-sekme"; t.href = URL_; t.target = "_blank"; t.rel = "noopener"; t.setAttribute("aria-label", "UP-HB Academy sitesine git"); t.innerHTML = '<i aria-hidden="true"></i><span>UP-HB Academy</span>';
   D.body.appendChild(t);
 })();
+
+/* Squarespace sayfayı İngilizce işaretliyor: Türkçe büyük harf (i → İ) için dili düzelt */
+document.documentElement.lang = "tr";
