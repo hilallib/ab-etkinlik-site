@@ -1162,3 +1162,13 @@ html.reduce .kmd-r, html.reduce .kmd-r::after { transition: none; } html.reduce 
 .uphb-hap:hover { color: #22021a; background: #fff; } .uphb-hap i { font-style: normal; animation: uphbOk 1.4s ease-in-out infinite; }
 @keyframes uphbParla { 50% { box-shadow: 0 0 28px -2px rgba(255, 111, 181, .85); } }
 @media (prefers-reduced-motion: reduce) { .uphb-hap, .uphb-hap i { animation: none !important; } }
+
+/* Eğitmen: slogan, eğitim, UP-HB logosu (02.12.2026) */
+.uphb-logo { display: block; width: auto; height: 84px; }
+.uphb-sag, .uphb-ust { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
+.uphb-sekme .uphb-logo { height: 34px; }
+.ig-satir { align-items: flex-end; }
+.person .slogan { font: 600 clamp(1.05rem, 2vw, 1.35rem)/1.45 var(--display); color: var(--gold); margin: 0 0 18px; }
+.okul { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 10px; }
+.okul li { padding: 4px 0 4px 14px; border-left: 2px solid var(--signal); } .okul b, .okul span { display: block; } .okul span { color: var(--ice); }
+@media (max-width: 620px) { .uphb-sag { align-items: flex-start; } }

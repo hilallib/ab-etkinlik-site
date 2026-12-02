@@ -761,11 +761,22 @@
 (function () {
   var D = document, foot = D.querySelector(".foot"), URL_ = "https://uphbacademy.com.tr";
   if (!foot) return;
+  var LOGO = '<img class="uphb-logo" src="' + new URL((D.body.getAttribute("data-kok") || "") + "assets/uphb-logo-beyaz.webp", location.href).href + '" alt="" width="229" height="300">';
   var s = D.createElement("section"); s.className = "uphb-serit"; s.setAttribute("aria-label", "UP-HB Academy");
-  s.innerHTML = '<div class="wrap"><a class="uphb-kart" href="' + URL_ + '" target="_blank" rel="noopener"><span class="uphb-yazi"><small>Kardeş marka</small><b>UP-HB Academy</b><span>Üretken yapay zeka ve AI agent eğitimleri</span></span><span class="uphb-git">Siteye git <i aria-hidden="true">→</i></span></a></div>';
+  s.innerHTML = '<div class="wrap"><a class="uphb-kart" href="' + URL_ + '" target="_blank" rel="noopener"><span class="uphb-yazi"><small>Kardeş marka</small><b>UP-HB Academy</b><span>Üretken yapay zeka ve AI agent eğitimleri</span></span><span class="uphb-sag">' + LOGO + '<span class="uphb-git">Siteye git <i aria-hidden="true">→</i></span></span></a></div>';
   foot.parentNode.insertBefore(s, foot);
-  var t = D.createElement("a"); t.className = "uphb-sekme"; t.href = URL_; t.target = "_blank"; t.rel = "noopener"; t.setAttribute("aria-label", "UP-HB Academy sitesine git"); t.innerHTML = '<i aria-hidden="true"></i><span>UP-HB Academy</span>';
+  var t = D.createElement("a"); t.className = "uphb-sekme"; t.href = URL_; t.target = "_blank"; t.rel = "noopener"; t.setAttribute("aria-label", "UP-HB Academy sitesine git"); t.innerHTML = LOGO + '<span>UP-HB Academy</span>';
   D.body.appendChild(t);
+
+  /* Eğitmen bölümü (ana sayfa, birebir, hakkımızda): ünvan, slogan, eğitim, düğmenin üstünde logo */
+  D.querySelectorAll(".person .role").forEach(function (rol) {
+    if (rol.textContent.indexOf("AI Agent Sistem") < 0) rol.textContent = rol.textContent.replace("UP-HB Academy kurucusu,", "UP-HB Academy kurucusu, AI Agent Sistem Tasarımcısı,");
+    rol.insertAdjacentHTML("afterend", '<p class="slogan">Felsefi Düşün, Teknoloji ile Dönüştür, Projelerle İz Bırak.</p>');
+    var kutu = rol.parentNode, ig = kutu.querySelector(".ig-satir"); if (!ig) return;
+    ig.insertAdjacentHTML("beforebegin", '<ul class="okul" aria-label="Eğitim"><li><b>Kocaeli Üniversitesi</b><span>Albert Camus, Yaşamın Anlamı</span></li><li><b>Yeditepe Üniversitesi</b><span>Feminist Perspektiften Schopenhauer</span></li><li><b>Anadolu Üniversitesi</b><span>Yapay Zeka ve Kodlama (sürüyor)</span></li></ul>');
+    var hap = ig.querySelector(".uphb-hap"); if (!hap) return;
+    var sar = D.createElement("span"); sar.className = "uphb-ust"; ig.insertBefore(sar, hap); sar.innerHTML = LOGO; sar.appendChild(hap);
+  });
 })();
 
 /* Squarespace sayfayı İngilizce işaretliyor: Türkçe büyük harf (i → İ) için dili düzelt */
