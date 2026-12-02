@@ -8,6 +8,15 @@
   });
 })();
 
+/* Aynı köprü: Squarespace'e yapışık gövdelerde eski Google yorum sayısı (105) → 114. Sayfalar gercek/'ten yeniden yapıştırılınca kaldırılabilir. */
+(function () {
+  function cevir(v) { return v.replace(/105(?= Google yorumu)/g, "114"); }
+  document.querySelectorAll("[data-rehber]").forEach(function (e) { var v = e.getAttribute("data-rehber"); if (cevir(v) !== v) e.setAttribute("data-rehber", cevir(v)); });
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.indexOf("105 Google yorumu") > -1) n.nodeValue = cevir(n.nodeValue);
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) { var v = s.textContent, y = v.replace('"reviewCount": "105"', '"reviewCount": "114"'); if (y !== v) s.textContent = y; });
+})();
+
 /* AB Etkinlik: ortak arayüz davranışı (her sayfa).
    HUD saatleri · komut paleti (⌘K / Ctrl+K / "/") · sistem açılışı · kinetik başlıklar · sayaçlar · hologram kart eğimi ·
    kaydırmayla çizilen program akışı · kayan fon adları · imleç devre izi · ambient ses (kapalı başlar) · rehber · geri sayım radarı.
