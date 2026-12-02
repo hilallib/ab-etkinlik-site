@@ -103,7 +103,7 @@
     var ogeler = [].slice.call(D.querySelectorAll(".fund-index > a, .fund-index > div"));
     var upc = (window.CAGRILAR || []).filter(function (c) { return Date.parse(c.tarih) > Date.now() && /Erasmus/.test(c.ad); }).sort(function (a, b) { return Date.parse(a.tarih) - Date.parse(b.tarih); })[0];
     ogeler.forEach(function (o, i) {
-      var small = o.querySelector("small"), ad = o.textContent.replace(small ? small.textContent : "", "").trim(), hazir = o.tagName === "A", href = hazir ? o.getAttribute("href") : "#dizin";
+      var small = o.querySelector("small"), ad = o.textContent.replace(small ? small.textContent : "", "").trim(), hazir = o.tagName === "A" && !o.classList.contains("fi-sor"), href = hazir ? o.getAttribute("href") : "#dizin";
       var ang = i * 2.39996, rad = Math.sqrt((i + 0.6) / (ogeler.length + 0.6));
       var c = { ad: ad, hazir: hazir, href: href, x: Math.cos(ang) * rad * 0.9, y: Math.sin(ang) * rad * 0.86, stars: [], lines: [], seed: i * 3.7 };
       // program → eylem → çağrı hiyerarşisi (genel yapı; sayı veya iddia taşımaz)
@@ -156,7 +156,7 @@
           ctx.globalAlpha = 1;
           var fs = on ? 14 : Math.max(9, Math.min(11, w / 56)); ctx.font = (on ? "600 " : "500 ") + fs + "px " + (on ? BODY : MONO); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
           ctx.fillStyle = on ? "#fff" : "rgba(163,179,217," + (0.75 * dim) + ")"; ctx.fillText(c.ad, P[0][0], P[0][1] - 11);
-          if (on) { ctx.font = "500 10px " + MONO; ctx.fillStyle = c.hazir ? GOLD : ICE; ctx.fillText(c.hazir ? "REHBER HAZIR · GİT" : "HAZIRLANIYOR · DİZİNE GİT", P[0][0], P[0][1] + 20); }
+          if (on) { ctx.font = "500 10px " + MONO; ctx.fillStyle = c.hazir ? GOLD : ICE; ctx.fillText(c.hazir ? "REHBER HAZIR · GİT" : "DİZİNDE GÖR", P[0][0], P[0][1] + 20); }
           // geri sayım radarı ile uyum: yaklaşan Erasmus+ çağrısı varsa halka nabzı
           if (upc && /Erasmus/.test(c.ad)) {
             var pr = (t * 0.6) % 1; ctx.strokeStyle = "rgba(255,204,0," + (1 - pr) * 0.8 + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 8 + pr * 26, 0, 6.2832); ctx.stroke();

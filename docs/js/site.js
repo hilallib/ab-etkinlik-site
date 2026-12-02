@@ -133,7 +133,7 @@
   window.addEventListener("ab:durak", function (e) { decodeChapter(e.detail && e.detail.el); rehberDurak(e.detail && e.detail.el); sesDurak(e.detail ? e.detail.i : 0); });
 
   /* ---------- belirme, sayaç, kinetik başlık: görünür olunca ---------- */
-  var REV = ".sec-head, .panel, .split-list li, .fund-index > *, .faq details, .stars li, .contact-list li, .quotes figure, .chips li, .radar, .holo, .legal, .article > h3";
+  var REV = ".sec-head, .panel, .split-list li, .fund-index > *, .faq details, .stars li, .contact-list li, .quotes figure, .chips li, .radar, .holo, .legal, .article > h3, .article > p, .article li, .windows li, .ka-table tr, .layer-title, .wa-buyuk";
   var ioRev;
   function revInit() {
     if (reduce || !("IntersectionObserver" in window)) return;
@@ -154,11 +154,16 @@
       n.style.setProperty("--d", Math.min(sib, 6) * 0.07 + "s");
       ioRev.observe(n);
     });
+    // fon kaynakları: adlar da başlıklar gibi harf harf çözülür
+    $$(".fund-index > *").forEach(function (o) {
+      var n = o.firstChild; if (!n || n.nodeType !== 3) return;
+      var b = el("span", "fi-ad"); b.textContent = n.nodeValue.trim(); o.replaceChild(b, n);
+    });
     // başlık ve kicker ayrıca çözülür
     var ioDec = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { ioDec.unobserve(e.target); decode(e.target); } });
     }, { threshold: 0.4 });
-    $$(".sec-head h2, .kicker, .page-hero h1, .hero h1").forEach(function (h) { if (!h.closest(".yb")) ioDec.observe(h); });
+    $$(".sec-head h2, .fi-ad, .layer-title, .article > h3, .windows h4, .kicker, .page-hero h1, .hero h1").forEach(function (h) { if (!h.closest(".yb")) ioDec.observe(h); });
     var ioSay = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { ioSay.unobserve(e.target); sayac(e.target); } });
     }, { threshold: 0.5 });
@@ -750,4 +755,15 @@
     modal.hidden = false; void modal.offsetWidth; modal.classList.add("acil"); D.documentElement.style.overflow = "hidden"; modal.querySelector(".kt-x").focus();
   }
   kartlar.forEach(function (k) { var id = k.getAttribute("data-kitle"); if (((window.SITE || {}).kitleGorsel || []).indexOf(id) > -1) { k.classList.add("kg"); k.style.setProperty("--kg", "url(" + new URL(KOK + "assets/img/codex/kitle-" + id + ".webp", location.href).href + ")"); } k.addEventListener("click", function () { ac(k); }); });
+})();
+
+/* UP-HB Academy: her sayfada alt bilginin üstünde hareketli şerit + geniş ekranda sağ kenar sekmesi (site.js'ten; sayfa kodu değişmeden çalışır) */
+(function () {
+  var D = document, foot = D.querySelector(".foot"), URL_ = "https://uphbacademy.com.tr";
+  if (!foot) return;
+  var s = D.createElement("section"); s.className = "uphb-serit"; s.setAttribute("aria-label", "UP-HB Academy");
+  s.innerHTML = '<div class="wrap"><a class="uphb-kart" href="' + URL_ + '" target="_blank" rel="noopener"><span class="uphb-yazi"><small>Kardeş marka</small><b>UP-HB Academy</b><span>Üretken yapay zeka ve AI agent eğitimleri</span></span><span class="uphb-git">Siteye git <i aria-hidden="true">→</i></span></a></div>';
+  foot.parentNode.insertBefore(s, foot);
+  var t = D.createElement("a"); t.className = "uphb-sekme"; t.href = URL_; t.target = "_blank"; t.rel = "noopener"; t.setAttribute("aria-label", "UP-HB Academy sitesine git"); t.innerHTML = '<i aria-hidden="true"></i><span>UP-HB Academy</span>';
+  D.body.appendChild(t);
 })();

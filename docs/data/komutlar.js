@@ -127,7 +127,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -135,7 +135,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -143,7 +143,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -151,7 +151,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -159,7 +159,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -167,7 +167,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -175,7 +175,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -183,7 +183,7 @@ window.KOMUTLAR=[
 "ip": "Avrupa Birliği",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -191,7 +191,7 @@ window.KOMUTLAR=[
 "ip": "Türkiye",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -199,7 +199,7 @@ window.KOMUTLAR=[
 "ip": "Türkiye",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -207,7 +207,7 @@ window.KOMUTLAR=[
 "ip": "Türkiye",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -215,7 +215,7 @@ window.KOMUTLAR=[
 "ip": "Dünya ve vakıflar",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -223,7 +223,7 @@ window.KOMUTLAR=[
 "ip": "Dünya ve vakıflar",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -231,7 +231,7 @@ window.KOMUTLAR=[
 "ip": "Dünya ve vakıflar",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -239,7 +239,7 @@ window.KOMUTLAR=[
 "ip": "Dünya ve vakıflar",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -247,7 +247,7 @@ window.KOMUTLAR=[
 "ip": "Dünya ve vakıflar",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Fonlar",
@@ -255,7 +255,7 @@ window.KOMUTLAR=[
 "ip": "Dünya ve vakıflar",
 "url": "haberler/#dizin",
 "k": "fon hibe",
-"d": "Hazırlanıyor"
+"d": "Asistana sor"
 },
 {
 "g": "Eylemler",
