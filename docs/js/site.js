@@ -1,3 +1,13 @@
+/* Squarespace'e yapıştırılmış eski sayfa gövdeleri için: "İstanbul'dan …" → "Türkiye'den …". En başta çalışmalı (rehber ve asistan cümleleri buradan okur). */
+(function () {
+  var C = ["Brüksel'e", "giden proje", "Avrupa'ya"];
+  function cevir(v) { C.forEach(function (c) { v = v.split("İstanbul'dan " + c).join("Türkiye'den " + c); }); return v; }
+  document.querySelectorAll("[data-rehber],[data-cumleler],.lead,.as-balon,canvas[aria-label]").forEach(function (e) {
+    ["data-rehber", "data-cumleler", "aria-label"].forEach(function (n) { var v = e.getAttribute(n); if (v && cevir(v) !== v) e.setAttribute(n, cevir(v)); });
+    if (!e.children.length && cevir(e.textContent) !== e.textContent) e.textContent = cevir(e.textContent);
+  });
+})();
+
 /* AB Etkinlik: ortak arayüz davranışı (her sayfa).
    HUD saatleri · komut paleti (⌘K / Ctrl+K / "/") · sistem açılışı · kinetik başlıklar · sayaçlar · hologram kart eğimi ·
    kaydırmayla çizilen program akışı · kayan fon adları · imleç devre izi · ambient ses (kapalı başlar) · rehber · geri sayım radarı.
@@ -569,7 +579,7 @@
     var b = el("div", "boot"); b.id = "boot"; b.setAttribute("aria-hidden", "true");
     b.innerHTML = '<div class="boot-kutu"><div class="boot-baslik">AB ETKİNLİK <span>//</span> GÖREV KONTROL</div>' +
       '<div class="boot-s"><span>Uydu bağlantısı</span><b>TAMAM</b></div>' +
-      '<div class="boot-s"><span>Harita: İstanbul → Brüksel</span><b>TAMAM</b></div>' +
+      '<div class="boot-s"><span>Harita: Türkiye → Brüksel</span><b>TAMAM</b></div>' +
       '<div class="boot-s"><span>12 yıldız hizalandı</span><b>TAMAM</b></div>' +
       '<div class="boot-s"><span>Fon kanalı</span><b>AÇIK</b></div>' +
       '<div class="boot-bar"><i></i></div><div class="boot-atla">Geçmek için dokun ya da bir tuşa bas</div></div>';

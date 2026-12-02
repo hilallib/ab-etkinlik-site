@@ -92,7 +92,7 @@
         ctx.fillStyle = GOLD; ctx.globalAlpha = 0.55 + 0.45 * (Math.sin(t * 4) > 0 ? 1 : 0.2); ctx.beginPath(); ctx.arc(bx + fs * 0.9, cy - R0 - bh * 0.4, fs * 0.28, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
         ctx.fillText("ON AIR", cx + fs * 0.4, by + bh / 2 + 1);
         // yayın kaynağı: İstanbul
-        ctx.font = "500 " + Math.max(9, fs * 0.8) + "px " + MONO; ctx.fillStyle = ICE; ctx.fillText("İSTANBUL → AVRUPA", cx, cy + Rmax * 0.66);
+        ctx.font = "500 " + Math.max(9, fs * 0.8) + "px " + MONO; ctx.fillStyle = ICE; ctx.fillText("TÜRKİYE → AVRUPA", cx, cy + Rmax * 0.66);
       }
     };
   }
