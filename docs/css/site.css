@@ -1153,7 +1153,7 @@ html.reduce .kmd-r, html.reduce .kmd-r::after { transition: none; } html.reduce 
 .uphb-sekme { position: fixed; right: 0; top: 50%; z-index: 38; transform: translateY(-50%); display: flex; align-items: center; gap: 10px; padding: 16px 9px; writing-mode: vertical-rl; font: 600 .8125rem var(--mono); letter-spacing: .1em; text-decoration: none; color: #fff; background: rgba(90, 20, 84, .85); box-shadow: inset 0 0 0 1px #ff6fb5; animation: uphbNefes 3s ease-in-out infinite; transition: padding .2s; }
 .uphb-sekme:hover { padding-right: 18px; color: #fff; } .uphb-sekme i { width: 8px; height: 8px; border-radius: 50%; background: #ff8cc6; box-shadow: 0 0 10px #ff8cc6; }
 @keyframes uphbNefes { 50% { box-shadow: inset 0 0 0 1px #ff6fb5, 0 0 28px 0 rgba(255, 111, 181, .75); } }
-@media (max-width: 1060px) { .uphb-sekme, .uphb-sekme:hover { top: auto; right: auto; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); writing-mode: horizontal-tb; min-height: 46px; padding: 6px 16px 6px 12px; gap: 9px; border-radius: 24px; white-space: nowrap; font-size: .75rem; letter-spacing: .04em; background: rgba(90, 20, 84, .94); } .uphb-sekme .uphb-logo { height: 32px; } }
+@media (max-width: 1060px) { .uphb-sekme, .uphb-sekme:hover { top: 44%; gap: 6px; padding: 10px 5px; font-size: .6875rem; letter-spacing: .08em; border-radius: 10px 0 0 10px; background: rgba(90, 20, 84, .94); } .uphb-sekme .uphb-logo { height: 22px; } }
 @media (max-width: 620px) { .uphb-kart { flex-direction: column; align-items: flex-start; padding: 22px 20px; } }
 @media (max-width: 1060px) { .foot { padding-bottom: 96px; } }
 @media (prefers-reduced-motion: reduce) { .uphb-kart, .uphb-kart::before, .uphb-git i, .uphb-sekme { animation: none !important; } }
@@ -1173,35 +1173,26 @@ html.reduce .kmd-r, html.reduce .kmd-r::after { transition: none; } html.reduce 
 .okul li { padding: 4px 0 4px 14px; border-left: 2px solid var(--signal); } .okul b, .okul span { display: block; } .okul span { color: var(--ice); }
 @media (max-width: 620px) { .uphb-sag { align-items: flex-start; } }
 
-/* Menü (komut paleti) fütüristik: açılış ışığı, tarama çizgisi, dünya küreli sayfa kartları, ışık geçişi (03.12.2026) */
-.kmd-kutu { overflow: hidden; animation: kmdAcil .5s cubic-bezier(.2, .9, .25, 1) both; }
-@keyframes kmdAcil { 0% { opacity: 0; transform: translateY(-18px) scale(.96); filter: brightness(2.4) blur(5px); } 55% { opacity: 1; filter: brightness(1.45) blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
-.kmd-kutu::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: 1.5px; background: conic-gradient(from var(--ktA), transparent 0 58%, rgba(61, 139, 255, .95) 72%, #fff 77%, var(--gold) 82%, transparent 90%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: ktCerceve 5s linear infinite; }
-.kmd-kutu::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 90px; z-index: 3; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(61, 139, 255, .16) 70%, rgba(191, 216, 255, .55) 98%, transparent); transform: translateY(-100%); animation: kmdTara 1.1s .12s cubic-bezier(.3, .1, .3, 1) both; }
-@keyframes kmdTara { from { transform: translateY(-100%); opacity: 1; } to { transform: translateY(80vh); opacity: 0; } }
-.kmd-ort { background: radial-gradient(120% 80% at 50% 0, rgba(0, 51, 160, .55), rgba(2, 8, 28, .86) 60%); }
-.kmd-g, .kmd-liste > .kmd-o { animation: kmdSatir .4s .2s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes kmdSatir { from { opacity: 0; transform: translateX(-12px); } }
-.kmd-liste > .kmd-o { position: relative; overflow: hidden; }
-.kmd-liste > .kmd-o::after, .kmd-kart::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(191, 216, 255, .22), transparent); transform: translateX(-120%); }
-.kmd-o[aria-selected="true"]::after { animation: kmdSuz .7s ease-out; }
-@keyframes kmdSuz { to { transform: translateX(340%); } }
-.kmd-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 4px 18px 10px; }
-.kmd-kart { position: relative; overflow: hidden; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 12px 12px; min-height: 148px; border-left: 0; background: linear-gradient(165deg, rgba(61, 139, 255, .16), rgba(3, 14, 46, .5)); box-shadow: inset 0 0 0 1px var(--signal-dim); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); animation: kmdKart .5s calc(.12s + var(--i) * .055s) cubic-bezier(.2, .9, .25, 1.1) both; transition: box-shadow .25s, background .25s, transform .25s; }
-@keyframes kmdKart { from { opacity: 0; transform: translateY(18px) scale(.92); filter: brightness(2.2); } }
-.kmd-kure { width: 64px; height: 64px; display: block; margin-bottom: 4px; transition: transform .35s cubic-bezier(.2, .9, .25, 1.2), filter .35s; }
-.kmd-no { position: absolute; right: 16px; top: 12px; font: 500 .6875rem var(--mono); letter-spacing: .1em; color: var(--signal); }
-.kmd-kart b { font: 600 .9375rem/1.25 var(--display); }
-.kmd-ulke { font: 500 .625rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); transition: color .25s; } .kmd-ulke i { font-style: normal; color: var(--ice); transition: color .25s; }
-.kmd-kart small { margin: 2px 0 0; text-align: left; font-size: .75rem; line-height: 1.35; }
-.kmd-kart[aria-selected="true"] { background: linear-gradient(165deg, rgba(61, 139, 255, .42), rgba(255, 204, 0, .08) 70%, rgba(3, 14, 46, .6)); box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 34px -6px rgba(61, 139, 255, .9); border-left: 0; }
-.kmd-kart[aria-selected="true"] .kmd-kure { transform: scale(1.16); filter: drop-shadow(0 0 12px rgba(61, 139, 255, .9)); }
-.kmd-kart[aria-selected="true"] .kmd-ulke, .kmd-kart[aria-selected="true"] .kmd-ulke i, .kmd-kart[aria-selected="true"] .kmd-no { color: var(--gold); }
-.kmd-o.gidiyor { animation: kmdGit .38s ease-in both; }
-@keyframes kmdGit { 40% { filter: brightness(2.6); transform: scale(1.04); } 100% { filter: brightness(3.4); transform: scale(.98); } }
-.kmd-gecis { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: radial-gradient(circle at var(--gx) var(--gy), #fff 0, rgba(191, 216, 255, .95) 8%, rgba(61, 139, 255, .9) 22%, rgba(2, 10, 36, .98) 55%); clip-path: circle(0 at var(--gx) var(--gy)); animation: kmdGecis .5s cubic-bezier(.5, 0, .2, 1) forwards; }
-@keyframes kmdGecis { to { clip-path: circle(150vmax at var(--gx) var(--gy)); } }
-@media (max-width: 560px) { .kmd-izgara { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 4px 12px 10px; } .kmd-kart { min-height: 0; padding: 10px; } .kmd-kart:first-child { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; } .kmd-kart:first-child b { font-size: 1.0625rem; } .kmd-kart:first-child .kmd-ulke { flex-basis: 100%; } .kmd-kure { width: 56px; height: 56px; } .kmd-kart b { font-size: .875rem; } }
-html.reduce .kmd-kutu, html.reduce .kmd-kutu::before, html.reduce .kmd-kutu::after, html.reduce .kmd-g, html.reduce .kmd-o, html.reduce .kmd-kart, html.reduce .kmd-kure { animation: none !important; transition: none !important; } html.reduce .kmd-kutu::after { display: none; }
+/* Menü (komut paleti): yumuşak açılış, liste; sayfa satırlarında küçük renkli dünya, üzerine gelince satır kendi renginde ışıklanır (03.12.2026) */
+.kmd-kutu { overflow: hidden; animation: kmdAcil .4s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes kmdAcil { from { opacity: 0; transform: translateY(-14px) scale(.97); } }
+.kmd-kutu::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: 1.5px; background: conic-gradient(from var(--ktA), transparent 0 60%, rgba(61, 139, 255, .8) 74%, rgba(191, 216, 255, .9) 78%, rgba(255, 204, 0, .8) 82%, transparent 90%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: ktCerceve 7s linear infinite; }
+.kmd-ort { background: radial-gradient(120% 80% at 50% 0, rgba(0, 51, 160, .5), rgba(2, 8, 28, .86) 60%); }
+.kmd-g, .kmd-o { animation: kmdSatir .35s .1s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes kmdSatir { from { opacity: 0; transform: translateX(-10px); } }
+.kmd-o { position: relative; overflow: hidden; transition: background .25s; }
+.kmd-o::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .1), transparent); transform: translateX(-120%); }
+.kmd-o[aria-selected="true"]::after { animation: kmdSuz .8s ease-out; }
+@keyframes kmdSuz { to { transform: translateX(380%); } }
+.kmd-kure { flex: none; width: 40px; height: 40px; margin: -5px; border-radius: 50%; display: block; transition: transform .3s cubic-bezier(.2, .9, .25, 1.2), box-shadow .3s; }
+.kmd-kure canvas { display: block; width: 100%; height: 100%; }
+.kmd-d b { transition: color .25s; }
+.kmd-d[aria-selected="true"], .kmd-d:hover { background: linear-gradient(90deg, rgba(var(--rc), .34), rgba(var(--rc), .1) 55%, transparent); border-left-color: rgb(var(--rc)); }
+.kmd-d[aria-selected="true"] .kmd-kure, .kmd-d:hover .kmd-kure { transform: scale(1.22); box-shadow: 0 0 18px rgba(var(--rc), .75); }
+.kmd-d[aria-selected="true"] b { color: #fff; text-shadow: 0 0 16px rgba(var(--rc), .9); }
+.kmd-o.gidiyor { background: linear-gradient(90deg, rgba(var(--rc, 61, 139, 255), .5), rgba(var(--rc, 61, 139, 255), .2)); }
 .kmd-liste button.kmd-o { width: 100%; border: 0; border-left: 2px solid transparent; border-radius: 0; background-color: transparent; font: inherit; text-align: left; -webkit-appearance: none; appearance: none; }
 .kmd-liste button.kmd-o[aria-selected="true"] { border-left-color: var(--gold); background: linear-gradient(90deg, rgba(61, 139, 255, .26), rgba(61, 139, 255, .06)); }
+html.reduce .kmd-kutu, html.reduce .kmd-kutu::before, html.reduce .kmd-g, html.reduce .kmd-o, html.reduce .kmd-o::after, html.reduce .kmd-kure { animation: none !important; transition: none !important; }
+#yollar .doors { grid-template-columns: repeat(2, 1fr); }
+#yollar .wa-mini { display: none; }

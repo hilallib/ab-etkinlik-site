@@ -17,6 +17,16 @@
   document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) { var v = s.textContent, y = v.replace('"reviewCount": "105"', '"reviewCount": "114"'); if (y !== v) s.textContent = y; });
 })();
 
+/* Aynı köprü (03.12): ana sayfa "Eğitimler" bölümünde webinar kartı kalktı, başlık "İki yol"; bu bölümde fotoğraflı WhatsApp düğmesi yok. */
+(function () {
+  var y = document.getElementById("yollar"); if (!y) return;
+  y.querySelectorAll('article a[href*="webinar-ab-proje-yazma"]').forEach(function (a) { var k = a.closest("article"); if (k) k.remove(); });
+  y.querySelectorAll(".wa-mini").forEach(function (w) { w.remove(); });
+  var h = y.querySelector("h2"), l = y.querySelector(".lead");
+  if (h && h.textContent.indexOf("Üç yol") === 0) h.textContent = h.textContent.replace("Üç yol", "İki yol");
+  if (l && l.textContent.indexOf("önce dinlemek") > -1) l.textContent = "Kendi projenle birebir çalışmak ya da ekibini eğitmek. Nereden başlayacağını sen seç.";
+})();
+
 /* AB Etkinlik: ortak arayüz davranışı (her sayfa).
    HUD saatleri · komut paleti (⌘K / Ctrl+K / "/") · sistem açılışı · kinetik başlıklar · sayaçlar · hologram kart eğimi ·
    kaydırmayla çizilen program akışı · kayan fon adları · imleç devre izi · ambient ses (kapalı başlar) · rehber · geri sayım radarı.
@@ -366,30 +376,31 @@
     ses: '<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
     ana: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'
   };
-  /* Menü kartları: her sayfanın küçük dünyasında bir ülke işaretli (yalnız süs; adres değil). url → [ülke, şehir, enlem, boylam] */
-  var ROTA = { "": ["Belçika", "Brüksel", 50.85, 4.35], "ab-proje-yazma-egitimi/": ["Fransa", "Strazburg", 48.58, 7.75], "ai-agent-nedir/": ["Estonya", "Tallinn", 59.44, 24.75], "kurumsal-ab-proje-egitimi/": ["Almanya", "Berlin", 52.52, 13.4], "webinar-ab-proje-yazma/": ["Portekiz", "Lizbon", 38.72, -9.14], "haberler/": ["Avusturya", "Viyana", 48.21, 16.37], "hakkimizda/": ["İtalya", "Roma", 41.9, 12.5], "iletisim/": ["Türkiye", "İstanbul", 41.01, 28.98], "testimonials/": ["İspanya", "Madrid", 40.42, -3.7] };
+  /* Menü satırları: her sayfanın küçük renkli dünyasında bir ülke aydınlanır (yalnız süs, yazı yok). url → [enlem, boylam, renk] */
+  var ROTA = { "": [50.85, 4.35, [61, 139, 255]], "ab-proje-yazma-egitimi/": [46.6, 2.4, [255, 204, 0]], "ai-agent-nedir/": [58.8, 25.5, [45, 212, 207]], "kurumsal-ab-proje-egitimi/": [51.2, 10.4, [199, 125, 255]], "webinar-ab-proje-yazma/": [39.6, -8, [255, 111, 181]], "haberler/": [47.6, 14.1, [74, 222, 128]], "hakkimizda/": [42.8, 12.5, [255, 146, 72]], "iletisim/": [39, 35, [255, 92, 92]], "testimonials/": [40.2, -3.6, [120, 200, 255]] };
   var KARA = ["............####....................", "......#####.####....#.....###.......", ".#########.#.#..#..#################", ".....#######.....################.#.", "......######.....################...", "......####.......###.#########.#....", ".......##.......##############......", "........##......#######..##.#.#.....", "..........###....######.....##......", "..........####.....###......#####...", "...........###.....####........##...", "...........##......##........####...", "...........#........#...........#..#", "...........#.......................#", "...........#........................", "....................................", "####################################", "####################################"];
   var KR = Math.PI / 180, karaN = [], kureler = [], kureRaf = 0;
   KARA.forEach(function (sat, r) { for (var c = 0; c < 36; c++) if (sat.charAt(c) === "#") for (var k = 0; k < 2; k++) { var la = (85 - r * 10 + (k ? -2.5 : 2.5)) * KR, lo = (-175 + c * 10 + (k ? 2.5 : -2.5)) * KR; karaN.push([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]); } });
   function kureCiz(k, t) {
-    var cv = k.cv, S = cv.width, ctx = cv.getContext("2d"), r = S * 0.42, cx = S / 2, cy = S / 2, sec = k.a.getAttribute("aria-selected") === "true";
+    var cv = k.cv, S = cv.width, ctx = cv.getContext("2d"), r = S * 0.44, cx = S / 2, cy = S / 2, sec = k.a.getAttribute("aria-selected") === "true", c = k.c.join(",");
     k.g += ((sec ? 1 : 0) - k.g) * 0.14;
-    var lo0 = (k.lon + (1 - k.g) * Math.sin(t * 0.5 + k.i * 1.3) * 38) * KR, la0 = (k.lat * 0.55 + 8) * KR, cl = Math.cos(la0), sl = Math.sin(la0), co = Math.cos(lo0), so = Math.sin(lo0);
+    var lo0 = (k.lon + (1 - k.g) * Math.sin(t * 0.45 + k.i * 1.3) * 34) * KR, la0 = (k.lat * 0.6 + 6) * KR, cl = Math.cos(la0), sl = Math.sin(la0), co = Math.cos(lo0), so = Math.sin(lo0);
     function pr(x, y, z) { var x1 = x * co - z * so, z1 = x * so + z * co; return [cx + x1 * r, cy - (y * cl - z1 * sl) * r, y * sl + z1 * cl]; }
     ctx.clearRect(0, 0, S, S);
-    var gr = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r); gr.addColorStop(0, "rgba(61,139,255," + (0.38 + 0.3 * k.g) + ")"); gr.addColorStop(1, "rgba(6,26,82,.55)");
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.fill();
-    var d = Math.max(1, S / 46);
-    for (var i = 0; i < karaN.length; i++) { var n = karaN[i], p = pr(n[0], n[1], n[2]); if (p[2] <= 0.05) continue; ctx.fillStyle = "rgba(191,216,255," + (0.25 + 0.7 * p[2]) + ")"; ctx.fillRect(p[0] - d / 2, p[1] - d / 2, d, d); }
-    ctx.strokeStyle = "rgba(61,139,255," + (0.7 + 0.3 * k.g) + ")"; ctx.lineWidth = Math.max(1, S / 60); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.stroke();
-    ctx.strokeStyle = "rgba(255,204,0," + (0.25 + 0.5 * k.g) + ")"; ctx.beginPath(); ctx.ellipse(cx, cy, r * 1.14, r * 0.3, -0.5, 0, 6.2832); ctx.stroke();
-    var la = k.lat * KR, lo = k.lon * KR, q = pr(Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo));
-    if (q[2] > 0) {
-      var nb = (t * 0.9 + k.i * 0.37) % 1, pr0 = S * 0.055;
-      ctx.strokeStyle = "rgba(255,204,0," + (1 - nb) + ")"; ctx.lineWidth = Math.max(1, S / 50); ctx.beginPath(); ctx.arc(q[0], q[1], pr0 + nb * S * (0.12 + 0.1 * k.g), 0, 6.2832); ctx.stroke();
-      if (k.g > 0.05) { var ig = ctx.createLinearGradient(q[0], q[1], q[0], q[1] - S * 0.4); ig.addColorStop(0, "rgba(255,204,0," + 0.9 * k.g + ")"); ig.addColorStop(1, "rgba(255,204,0,0)"); ctx.strokeStyle = ig; ctx.lineWidth = Math.max(1.5, S / 34); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0], q[1] - S * 0.4); ctx.stroke(); }
-      ctx.fillStyle = "#FFCC00"; ctx.shadowColor = "#FFCC00"; ctx.shadowBlur = S * 0.16; ctx.beginPath(); ctx.arc(q[0], q[1], pr0, 0, 6.2832); ctx.fill(); ctx.shadowBlur = 0;
+    var gr = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r); gr.addColorStop(0, "rgba(" + c + "," + (0.55 + 0.3 * k.g) + ")"); gr.addColorStop(1, "rgba(" + c + ",.14)");
+    ctx.fillStyle = "#04123a"; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.fill(); ctx.fillStyle = gr; ctx.fill();
+    var d = Math.max(1, S / 30), la = k.lat * KR, lo = k.lon * KR, ux = Math.cos(la) * Math.sin(lo), uy = Math.sin(la), uz = Math.cos(la) * Math.cos(lo), nb = 0.75 + 0.25 * Math.sin(t * 3 + k.i);
+    for (var i = 0; i < karaN.length; i++) {
+      var n = karaN[i], p = pr(n[0], n[1], n[2]); if (p[2] <= 0.05) continue;
+      ctx.fillStyle = "rgba(255,255,255," + (0.16 + 0.34 * p[2]) + ")"; ctx.fillRect(p[0] - d / 2, p[1] - d / 2, d, d);
     }
+    /* seçili ülke: parlak, yumuşak nefes alan leke */
+    var q = pr(ux, uy, uz);
+    if (q[2] > 0) {
+      var rr = S * (0.15 + 0.03 * k.g), lg = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr * 1.9); lg.addColorStop(0, "rgba(255,255,255," + 0.95 * nb + ")"); lg.addColorStop(0.35, "rgba(255,244,190," + 0.8 * nb + ")"); lg.addColorStop(1, "rgba(255,244,190,0)");
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.clip(); ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(q[0], q[1], rr * 1.9, 0, 6.2832); ctx.fill(); ctx.restore();
+    }
+    ctx.strokeStyle = "rgba(" + c + "," + (0.75 + 0.25 * k.g) + ")"; ctx.lineWidth = Math.max(1, S / 40); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.stroke();
   }
   function kureDon(ts) {
     kureRaf = 0; if (!kAcik || !kureler.length) return;
@@ -411,7 +422,7 @@
       toks.forEach(function (t) { var p = x.h.indexOf(t); if (p < 0) ok = false; else sc += p === 0 ? 3 : (x.h.charAt(p - 1) === " " ? 2 : 1); });
       if (ok) res.push({ x: x, sc: toks.length ? sc : 0 });
     });
-    var secili = [], frag = D.createDocumentFragment(), n = 0, izgara = null;
+    var secili = [], frag = D.createDocumentFragment(), n = 0;
     kureler = [];
     GRUP.forEach(function (g) {
       var rows = res.filter(function (r) { return r.x.o.g === g; });
@@ -423,22 +434,20 @@
         a.setAttribute("role", "option"); a.id = "kmd-o" + n; a.setAttribute("aria-selected", "false");
         if (!o.eylem) { a.href = kUrl(o); if (/^https?:/.test(o.url)) { a.target = "_blank"; a.rel = "noopener"; } } else a.type = "button";
         a._o = o;
-        var ro = !toks.length && g === "Sayfalar" && !o.eylem && ROTA[o.url];
+        var ro = g === "Sayfalar" && !o.eylem && ROTA[o.url];
         if (ro) {
-          a.classList.add("kmd-kart"); a.style.setProperty("--i", n);
-          var cv = D.createElement("canvas"), px = Math.round(64 * Math.min(2, window.devicePixelRatio || 1)); cv.width = cv.height = px; cv.className = "kmd-kure"; cv.setAttribute("aria-hidden", "true"); a.appendChild(cv);
-          a.appendChild(el("span", "kmd-no", (n < 9 ? "0" : "") + (n + 1)));
-          kureler.push({ cv: cv, a: a, lat: ro[2], lon: ro[3], i: n, g: 0 });
-          if (!izgara) { izgara = el("div", "kmd-izgara"); izgara.setAttribute("role", "presentation"); frag.appendChild(izgara); }
+          a.classList.add("kmd-d"); a.style.setProperty("--rc", ro[2].join(","));
+          var kk = el("span", "kmd-kure"); kk.setAttribute("aria-hidden", "true");
+          var cv = D.createElement("canvas"), px = Math.round(40 * Math.min(2, window.devicePixelRatio || 1)); cv.width = cv.height = px; kk.appendChild(cv); a.appendChild(kk);
+          kureler.push({ cv: cv, a: a, lat: ro[0], lon: ro[1], c: ro[2], i: n, g: 0 });
         } else a.appendChild(rozet(o));
         a.appendChild(el("b", "", o.ad));
-        if (ro) { var ul = el("span", "kmd-ulke"); ul.setAttribute("aria-hidden", "true"); ul.appendChild(el("i", "", ro[0])); ul.appendChild(D.createTextNode(" · " + ro[1])); a.appendChild(ul); }
         if (o.d) a.appendChild(el("em", o.d === "Rehber hazır" ? "" : "h", o.d));
         if (o.ip) a.appendChild(el("small", "", o.ip));
         a.addEventListener("mousemove", function () { kSec(secili.indexOf(a), false); });
         a.addEventListener("touchstart", function () { kSec(secili.indexOf(a), false); }, { passive: true });
         a.addEventListener("click", function (e) { e.preventDefault(); kGit(a); });
-        (ro ? izgara : frag).appendChild(a); secili.push(a); n++;
+        frag.appendChild(a); secili.push(a); n++;
       });
     });
     klist.innerHTML = "";
@@ -459,11 +468,7 @@
     if (o.eylem === "asistan") { kapat(); hibeAc(null); return; }
     if (/^https?:/.test(o.url)) { kapat(); window.open(o.url, "_blank", "noopener"); return; }
     if (reduce || /^mailto:/.test(o.url || "")) { kapat(); location.href = kUrl(o); return; }
-    /* ışık geçişi: seçilen satırdan parlayıp ekranı geçen ışık, sonra sayfa */
-    var rc = a.getBoundingClientRect(), gec = el("div", "kmd-gecis"); gec.setAttribute("aria-hidden", "true");
-    gec.style.setProperty("--gx", (rc.left + rc.width / 2) + "px"); gec.style.setProperty("--gy", (rc.top + rc.height / 2) + "px");
-    a.classList.add("gidiyor"); D.body.appendChild(gec);
-    setTimeout(function () { location.href = kUrl(o); kapat(); setTimeout(function () { if (gec.parentNode) gec.parentNode.removeChild(gec); }, 900); }, 380);
+    a.classList.add("gidiyor"); setTimeout(function () { kapat(); location.href = kUrl(o); }, 140);
   }
   function ac(q) {
     if (!kmd || kAcik) return;
@@ -823,7 +828,7 @@
   kartlar.forEach(function (k) { var id = k.getAttribute("data-kitle"); if (((window.SITE || {}).kitleGorsel || []).indexOf(id) > -1) { k.classList.add("kg"); k.style.setProperty("--kg", "url(" + new URL(KOK + "assets/img/codex/kitle-" + id + ".webp", location.href).href + ")"); } k.addEventListener("click", function () { ac(k); }); });
 })();
 
-/* UP-HB Academy: her sayfada alt bilginin üstünde hareketli şerit + sağ kenar sekmesi (telefonda alt ortada) (site.js'ten; sayfa kodu değişmeden çalışır) */
+/* UP-HB Academy: her sayfada alt bilginin üstünde hareketli şerit + sağ kenar sekmesi (telefonda ince) (site.js'ten; sayfa kodu değişmeden çalışır) */
 (function () {
   var D = document, foot = D.querySelector(".foot"), URL_ = "https://uphbacademy.com.tr";
   if (!foot) return;
