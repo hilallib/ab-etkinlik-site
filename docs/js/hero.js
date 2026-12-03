@@ -20,7 +20,7 @@
   function oynat(box, cv, ratio, kur) {
     var ctx = cv.getContext("2d"); if (!ctx) return;
     var W = 1, H = 1, dpr = 1, t0 = performance.now(), vis = true, run = false, ptr = { x: 0, y: 0, tx: 0, ty: 0, in: false }, M = kur(cv, ptr);
-    function size() { dpr = Math.min(devicePixelRatio || 1, LITE ? 1.25 : 2); W = box.clientWidth; H = Math.round(W * ratio); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (M.resize) M.resize(W, H); }
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = Math.round(W * ratio); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (M.resize) M.resize(W, H); }
     function frame(now) {
       var t = FT != null ? FT : (now - t0) / 1000;
       ptr.x += (ptr.tx - ptr.x) * 0.08; ptr.y += (ptr.ty - ptr.y) * 0.08;

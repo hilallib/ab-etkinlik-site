@@ -43,7 +43,7 @@
   try {
     renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !LITE, alpha: false, powerPreference: "high-performance" });
   } catch (e) { R.classList.add("no-webgl"); return; }
-  var PR = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 1.75);
+  var PR = Math.min(window.devicePixelRatio || 1, LITE ? 2 : 1.75); /* 03.12: telefonda 1.25 bulanıktı; yavaş cihazda aşağıdaki "degraded" 1e düşürür */
   renderer.setPixelRatio(PR);
   renderer.setClearColor(VOID, 1);
   var scene = new T.Scene();
