@@ -844,10 +844,62 @@
     if (rol.textContent.indexOf("AI Agent Sistem") < 0) rol.textContent = rol.textContent.replace("UP-HB Academy kurucusu,", "UP-HB Academy kurucusu, AI Agent Sistem Tasarımcısı,");
     rol.insertAdjacentHTML("afterend", '<p class="slogan">Felsefi Düşün, Teknoloji ile Dönüştür, Projelerle İz Bırak.</p>');
     var kutu = rol.parentNode, ig = kutu.querySelector(".ig-satir"); if (!ig) return;
-    ig.insertAdjacentHTML("beforebegin", '<ul class="okul" aria-label="Eğitim"><li><b>Kocaeli Üniversitesi</b><span>Albert Camus, Yaşamın Anlamı</span></li><li><b>Yeditepe Üniversitesi</b><span>Feminist Perspektiften Schopenhauer</span></li><li><b>Anadolu Üniversitesi</b><span>Yapay Zeka ve Kodlama (sürüyor)</span></li></ul>');
+    ig.insertAdjacentHTML("beforebegin", '<ul class="okul" aria-label="Eğitim"><li><b>Kocaeli Üniversitesi · Felsefe</b><span>Albert Camus, Yaşamın Anlamı</span></li><li><b>Yeditepe Üniversitesi · Felsefe Yüksek Lisans</b><span>Feminist Perspektiften Schopenhauer</span></li><li><b>Anadolu Üniversitesi</b><span>Yapay Zeka ve Kodlama (sürüyor)</span></li></ul>');
     var hap = ig.querySelector(".uphb-hap"); if (!hap) return;
     var sar = D.createElement("span"); sar.className = "uphb-ust"; ig.insertBefore(sar, hap); sar.innerHTML = LOGO; sar.appendChild(hap);
   });
+})();
+
+/* 05.12: (1) dokunma dalgası (telefon), (2) telefonda kartlar ekrana girince bir kez ışıklanır, (3) "Kimler için" ve "Neden AB Etkinlik" ikonları HUD çerçeveli, renkli, çizilerek belirir */
+(function () {
+  var D = document, R = D.documentElement, reduce = R.classList.contains("reduce");
+  var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+
+  /* (3) ikonlar */
+  var NS = "http://www.w3.org/2000/svg", RENK = [["#3D8BFF", "#7FE7FF"], ["#FFCC00", "#FF8A3D"], ["#2DD4CF", "#7CF29A"], ["#C77DFF", "#FF6FB5"], ["#FF8CC6", "#FFCC00"], ["#7FE7FF", "#C77DFF"]];
+  function sv(tag, at) { var e = D.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  var ikonlar = [].slice.call(D.querySelectorAll(".kt-kart > svg.kt-ik, .nd-karo > svg.kt-ik"));
+  ikonlar.forEach(function (svg, i) {
+    var c = RENK[i % 6], id = "fxg" + i, kart = svg.parentNode;
+    kart.style.setProperty("--fx", c[0]); kart.style.setProperty("--fx2", c[1]);
+    var ciz = sv("g", { "class": "fx-cizim", transform: "translate(14 14)", stroke: "url(#" + id + ")" });
+    while (svg.firstChild) { var n = svg.firstChild; if (n.nodeType === 1) n.setAttribute("pathLength", "1"); ciz.appendChild(n); }
+    svg.setAttribute("viewBox", "0 0 92 92");
+    var defs = sv("defs", {}), lg = sv("linearGradient", { id: id, gradientUnits: "userSpaceOnUse", x1: "0", y1: "0", x2: "64", y2: "64" });
+    lg.appendChild(sv("stop", { offset: "0", "stop-color": c[1] })); lg.appendChild(sv("stop", { offset: "1", "stop-color": c[0] })); defs.appendChild(lg); svg.appendChild(defs);
+    var orta = sv("g", { transform: "translate(46 46)" });
+    var h1 = sv("g", { "class": "fx-don fx-d1" }); h1.appendChild(sv("circle", { r: "43", "stroke-dasharray": "1.5 6.5", "stroke-width": "1" })); orta.appendChild(h1);
+    var h2 = sv("g", { "class": "fx-don fx-d2" }); h2.appendChild(sv("circle", { r: "38", "stroke-dasharray": "46 73.4", "stroke-width": "1.5" })); orta.appendChild(h2);
+    var h3 = sv("g", { "class": "fx-don fx-d3" }); h3.appendChild(sv("circle", { cx: "0", cy: "-43", r: "2.4", fill: "#fff", stroke: "none" })); orta.appendChild(h3);
+    svg.appendChild(orta);
+    svg.appendChild(sv("path", { "class": "fx-kose", d: "M3 14V3h11M78 3h11v11M89 78v11H78M14 89H3V78", "stroke-width": "1.4" }));
+    svg.appendChild(ciz); svg.classList.add("fx");
+  });
+
+  /* (2) + ikon çizimi: ekrana girince */
+  var kartlar = [].slice.call(D.querySelectorAll(".kt-kart, .nd-karo")), paneller = coarse && !reduce ? [].slice.call(D.querySelectorAll("main .panel")).filter(function (p) { return !p.closest(".yb, .kmd"); }) : [];
+  if (reduce || !("IntersectionObserver" in window)) { ikonlar.forEach(function (s) { s.classList.add("gor"); }); }
+  else {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var s = e.target.querySelector("svg.fx"); if (s) s.classList.add("gor");
+        if (paneller.indexOf(e.target) > -1) { e.target.classList.add("gir-isik"); setTimeout(function () { e.target.classList.remove("gir-isik"); }, 1500); }
+      });
+    }, { threshold: 0.55 });
+    kartlar.concat(paneller.filter(function (p) { return kartlar.indexOf(p) < 0; })).forEach(function (k) { io.observe(k); });
+  }
+
+  /* (1) dokunma dalgası */
+  if (!reduce) {
+    var son = 0;
+    window.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse") return;
+      var t = Date.now(); if (t - son < 120) return; son = t;
+      var d = D.createElement("span"); d.className = "dok-dalga"; d.setAttribute("aria-hidden", "true"); d.style.left = e.clientX + "px"; d.style.top = e.clientY + "px";
+      D.body.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 700);
+    }, { passive: true });
+  }
 })();
 
 /* Squarespace sayfayı İngilizce işaretliyor: Türkçe büyük harf (i → İ) için dili düzelt */

@@ -1210,3 +1210,24 @@ html.reduce .kmd-kutu, html.reduce .kmd-kutu::before, html.reduce .kmd-g, html.r
   .yol-wp li.is-on button { font-size: .5625rem; letter-spacing: .1em; white-space: nowrap; color: var(--gold); }
   .yol-wp li:nth-last-child(-n+2).is-on button { direction: rtl; width: 13px; }
 }
+
+/* 05.12.2026: dokunma dalgası · telefonda ekrana girince ışıklanma · fütüristik ikonlar (Kimler için, Neden AB Etkinlik) */
+.dok-dalga { position: fixed; z-index: 150; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 1.5px rgba(127, 231, 255, .85), 0 0 16px 2px rgba(61, 139, 255, .5); background: radial-gradient(circle, rgba(191, 216, 255, .35), transparent 70%); animation: dokDalga .65s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes dokDalga { to { transform: scale(6.5); opacity: 0; } }
+.gir-isik { animation: girIsik 1.4s ease-out; }
+@keyframes girIsik { 0% { box-shadow: inset 0 0 0 1px var(--signal-dim); } 30% { box-shadow: inset 0 0 0 1.5px var(--fx, #7FE7FF), inset 0 0 44px -8px var(--fx, rgba(61, 139, 255, .9)), 0 0 30px -6px var(--fx, rgba(61, 139, 255, .8)); } 100% { box-shadow: inset 0 0 0 1px var(--signal-dim); } }
+.kt-kart.kg.gir-isik::before { opacity: .75; }
+.kt-ik.fx { width: 92px; height: 92px; margin: -6px 0 2px -8px; overflow: visible; color: var(--fx); stroke: var(--fx); filter: drop-shadow(0 0 9px var(--fx)); transition: filter .3s, transform .35s cubic-bezier(.2, .9, .25, 1.2); }
+.fx .fx-cizim { stroke-width: 2.2; }
+.fx .fx-cizim > * { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01; opacity: 0; transition: stroke-dashoffset 1.5s cubic-bezier(.4, 0, .2, 1) .15s, opacity .3s .15s; }
+.fx.gor .fx-cizim > * { stroke-dashoffset: 0; opacity: 1; }
+.fx .fx-don { transform-origin: 0 0; animation: fxDon 24s linear infinite; }
+.fx .fx-d1 { opacity: .5; } .fx .fx-d2 { animation-duration: 9s; animation-direction: reverse; stroke: var(--fx2); } .fx .fx-d3 { animation-duration: 6s; filter: drop-shadow(0 0 3px #fff); }
+.fx .fx-kose { opacity: 0; transition: opacity .5s .9s; } .fx.gor .fx-kose { opacity: .75; }
+@keyframes fxDon { to { transform: rotate(360deg); } }
+.kt-kart:hover .kt-ik.fx, .nd-karo:hover .kt-ik.fx, .gir-isik .kt-ik.fx, .nd-karo[aria-expanded="true"] .kt-ik.fx { transform: scale(1.08); filter: drop-shadow(0 0 16px var(--fx)); }
+.kt-kart:hover .fx-d2, .nd-karo:hover .fx-d2, .gir-isik .fx-d2 { animation-duration: 2.4s; } .kt-kart:hover .fx-d3, .nd-karo:hover .fx-d3, .gir-isik .fx-d3 { animation-duration: 1.8s; }
+.kt-kart:hover h3, .nd-karo:hover h3 { text-shadow: 0 0 18px var(--fx); }
+@media (max-width: 560px) { .kt-ik.fx { width: 76px; height: 76px; } }
+html.reduce .fx .fx-don, html.reduce .gir-isik { animation: none !important; } html.reduce .fx .fx-cizim > *, html.reduce .fx .fx-kose { transition: none !important; }
+.nd-karo::after { transform: none; } .nd-karo[aria-expanded="true"]::after { transform: rotate(45deg); } /* kapalıyken + , açıkken × (önceden panelin 45° dönüşünü devralıp hep × görünüyordu) */
