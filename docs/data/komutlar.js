@@ -30,13 +30,6 @@ window.KOMUTLAR=[
 },
 {
 "g": "Sayfalar",
-"ad": "Webinar",
-"ip": "AI & Projeler, ücretsiz webinar",
-"url": "webinar-ab-proje-yazma/",
-"k": ""
-},
-{
-"g": "Sayfalar",
 "ad": "Fon haritası",
 "ip": "19 fon kaynağı, IPA ve Erasmus+ rehberleri",
 "url": "haberler/",
@@ -97,13 +90,6 @@ window.KOMUTLAR=[
 "ip": "En az 2 taslak proje",
 "url": "kurumsal-ab-proje-egitimi/",
 "k": "kurumsal konsorsiyum"
-},
-{
-"g": "Eğitimler",
-"ad": "AI & Projeler webinarı",
-"ip": "Ücretsiz, online, her ay",
-"url": "webinar-ab-proje-yazma/",
-"k": "webinar"
 },
 {
 "g": "Fonlar",
@@ -288,7 +274,7 @@ window.KOMUTLAR=[
 {
 "g": "Eylemler",
 "ad": "Hilal Baktaş YouTube",
-"ip": "Webinar kayıtları",
+"ip": "Eğitim videoları",
 "url": "https://www.youtube.com/@hilal_baktas",
 "k": "video"
 },
