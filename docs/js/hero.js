@@ -118,13 +118,21 @@
     });
     var bg = []; for (var b = 0; b < 90; b++) bg.push({ x: rnd() * 2 - 1, y: rnd() * 2 - 1, s: 0.6 + rnd() * 1.2, p: rnd() * 6 });
     var geo = {};
-    function pos(c, st, w, h, t, px, py) {
+    /* v10 (04.12.2026): gökyüzü çizilerek kurulur, çizgilerde altın ışık akar, kayan yıldız bir fonu parlatır,
+       imleç yaklaşınca takımyıldız öne çıkar ve komşu yıldızlar hafifçe kaçar. Yerler ve tıklama davranışı aynı. */
+    cl.forEach(function (c, i) {
+      c.t0 = 0.35 + i * 0.26; c.h = 0;
+      c.stars.forEach(function (st, k) { var a = rnd() * 6.2832, d = 0.16 + rnd() * 0.3; st.sx = Math.cos(a) * d; st.sy = Math.sin(a) * d; st.d = k * 0.07; });
+    });
+    var BITIS = 0.35 + cl.length * 0.26 + 1.6, tPrev = null;
+    function pos(c, st, w, h, t, px, py, kur, buyut) {
       var s = Math.min(w, h * 1.25) * 0.5, cx = w / 2, cy = h / 2;
-      var x = (c.x + st.x), y = (c.y + st.y), a = rot, xr = x * Math.cos(a) - y * Math.sin(a), yr = x * Math.sin(a) + y * Math.cos(a);
+      var k = 1 - ease(clamp(kur - st.d, 0, 1));
+      var x = c.x + st.x * buyut + st.sx * k, y = c.y + st.y * buyut + st.sy * k, a = rot, xr = x * Math.cos(a) - y * Math.sin(a), yr = x * Math.sin(a) + y * Math.cos(a);
       return [cx + xr * s * 0.98 + px * 8 * (1 + c.seed % 1), cy + yr * s * 0.92 + py * 6 * (1 + c.seed % 1)];
     }
     function bul(ptr) {
-      var best = -1, bd = 26;
+      var best = -1, bd = 30;
       cl.forEach(function (c, i) { var g = geo[i]; if (!g) return; var d = Math.hypot(g[0] - ptr.px, g[1] - ptr.py); if (d < bd) { bd = d; best = i; } });
       return best;
     }
@@ -137,32 +145,65 @@
         if (hedef) hedef.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       },
       draw: function (ctx, t, w, h, p) {
-        rot = reduce ? 0 : Math.sin(t * 0.05) * 0.06;
+        var T = reduce ? 999 : t, dt = tPrev == null ? 0.016 : clamp(t - tPrev, 0, 0.05); tPrev = t;
+        rot = reduce ? 0 : Math.sin(t * 0.05) * 0.06 + (1 - ease(clamp(T / BITIS, 0, 1))) * 0.35;
         bg.forEach(function (s) { ctx.fillStyle = "rgba(191,216,255," + (0.25 + 0.25 * Math.sin(t * 1.2 + s.p)) + ")"; ctx.fillRect(w / 2 + s.x * w / 2, h / 2 + s.y * h / 2, s.s, s.s); });
-        // meridyen çizgileri
+        // meridyen çizgileri (yavaşça nefes alır)
         ctx.strokeStyle = "rgba(61,139,255,.1)"; ctx.lineWidth = 1;
-        for (var q = 1; q < 4; q++) { ctx.beginPath(); ctx.ellipse(w / 2, h / 2, w * 0.15 * q, h * 0.15 * q, 0, 0, 6.2832); ctx.stroke(); }
-        var order = hover >= 0 ? cl.map(function (_, i) { return i; }).sort(function (a, b) { return (a === hover) - (b === hover); }) : cl.map(function (_, i) { return i; });
+        for (var q = 1; q < 4; q++) { var nf = 1 + 0.025 * Math.sin(t * 0.5 + q); ctx.beginPath(); ctx.ellipse(w / 2, h / 2, w * 0.15 * q * nf, h * 0.15 * q * nf, 0, 0, 6.2832); ctx.stroke(); }
+        // kayan yıldız: her 5,5 sn'de bir fonun üstüne düşer
+        var DON = 5.5, ks = T - BITIS, kn = Math.floor(ks / DON), kf = ks - kn * DON, hedefI = ks >= 0 && cl.length ? (kn * 7 + 3) % cl.length : -1, vurus = 0;
+        if (hedefI >= 0 && kf > 0.9) vurus = clamp(1 - (kf - 0.9) / 1.6, 0, 1);
+        var order = cl.map(function (_, i) { return i; }); if (hover >= 0) order.sort(function (a, b) { return (a === hover) - (b === hover); });
+        var imx = p.in && !LITE ? p.px : -999, imy = p.in ? p.py : -999;
         order.forEach(function (i) {
-          var c = cl[i], on = i === hover, dim = hover >= 0 && !on ? 0.45 : 1, P = c.stars.map(function (st) { return pos(c, st, w, h, t, p.x, p.y); });
-          geo[i] = P[0];
-          ctx.lineWidth = on ? 1.6 : 1; ctx.strokeStyle = (on ? "rgba(255,204,0,.85)" : c.hazir ? "rgba(255,204,0,.45)" : "rgba(95,160,255,.5)"); ctx.globalAlpha = dim;
-          c.lines.forEach(function (l) { ctx.beginPath(); ctx.moveTo(P[l[0]][0], P[l[0]][1]); ctx.lineTo(P[l[1]][0], P[l[1]][1]); ctx.stroke(); });
+          var c = cl[i], on = i === hover; c.h += ((on ? 1 : 0) - c.h) * Math.min(1, dt * 9);
+          var kur = (T - c.t0) / 1.1, gor = clamp(kur * 2.2, 0, 1); if (gor <= 0) { geo[i] = null; return; }
+          var parla = i === hedefI ? vurus : 0, dim = (hover >= 0 && !on ? 0.4 : 1) * gor, buyut = 1 + 0.75 * ease(c.h) + 0.25 * parla;
+          var P = c.stars.map(function (st) { return pos(c, st, w, h, t, p.x, p.y, kur, buyut); });
+          geo[i] = kur > 1 ? [P[0][0], P[0][1]] : null;
+          // imleçten kaçış (üzerinde durulan takımyıldız hariç)
+          if (!on && imx > -900) P.forEach(function (q) { var dx = q[0] - imx, dy = q[1] - imy, d = Math.hypot(dx, dy) || 1, f = Math.pow(clamp(1 - d / 110, 0, 1), 2) * 16; q[0] += dx / d * f; q[1] += dy / d * f; });
+          var sicak = c.hazir || on || parla > 0.05;
+          ctx.lineWidth = 1 + 0.8 * c.h + parla; ctx.strokeStyle = on || parla > 0.05 ? "rgba(255,204,0,.9)" : c.hazir ? "rgba(255,204,0,.45)" : "rgba(95,160,255,.5)";
+          c.lines.forEach(function (l, li) {
+            var lk = ease(clamp(kur - 0.75 - li * 0.14, 0, 1)); if (lk <= 0) return;
+            var a = P[l[0]], b = P[l[1]];
+            ctx.globalAlpha = dim; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], lk), lerp(a[1], b[1], lk)); ctx.stroke(); ctx.globalAlpha = 1;
+            // çizgide akan altın ışık: programdan çağrıya
+            if (lk >= 1 && !reduce && (!LITE || li % 2 === 0)) {
+              var hz = 0.42 + 0.5 * c.h, f = (t * hz + c.seed * 0.37 + li * 0.29) % 1, fx = lerp(a[0], b[0], f), fy = lerp(a[1], b[1], f), fa = Math.sin(f * 3.1416) * dim;
+              glow(ctx, fx, fy, 7 + 4 * c.h, GOLD, 0.75 * fa); ctx.globalAlpha = fa; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(fx, fy, 1.1, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
+            }
+          });
           c.stars.forEach(function (st, k) {
-            var tw = 0.75 + 0.25 * Math.sin(t * 2 + c.seed + k), rr = st.r * (on ? 1.35 : 1) * (LITE ? 0.9 : 1);
-            glow(ctx, P[k][0], P[k][1], rr * 3.4, c.hazir || on ? GOLD : "#6FA8FF", (k === 0 ? 0.7 : 0.4) * tw * dim);
-            ctx.fillStyle = k === 0 ? (c.hazir || on ? GOLD : "#fff") : ICE; ctx.globalAlpha = dim; ctx.beginPath(); ctx.arc(P[k][0], P[k][1], rr * 0.55, 0, 6.2832); ctx.fill();
+            var tw = 0.75 + 0.25 * Math.sin(t * 2 + c.seed + k), rr = st.r * (1 + 0.45 * c.h + 0.6 * parla) * (LITE ? 0.9 : 1), dog = clamp((kur - st.d) * 3, 0, 1);
+            var ilk = 1 + (1 - ease(clamp(kur - st.d, 0, 1))) * 1.4;   // yerine otururken parlar
+            glow(ctx, P[k][0], P[k][1], rr * 3.4 * ilk, sicak ? GOLD : "#6FA8FF", clamp((k === 0 ? 0.7 : 0.4) * tw * dim * dog + parla * 0.5, 0, 1));
+            ctx.fillStyle = k === 0 ? (sicak ? GOLD : "#fff") : ICE; ctx.globalAlpha = dim * dog; ctx.beginPath(); ctx.arc(P[k][0], P[k][1], rr * 0.55, 0, 6.2832); ctx.fill();
           });
           ctx.globalAlpha = 1;
-          var fs = on ? 14 : Math.max(9, Math.min(11, w / 56)); ctx.font = (on ? "600 " : "500 ") + fs + "px " + (on ? BODY : MONO); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-          ctx.fillStyle = on ? "#fff" : "rgba(163,179,217," + (0.75 * dim) + ")"; ctx.fillText(c.ad, P[0][0], P[0][1] - 11);
-          if (on) { ctx.font = "500 10px " + MONO; ctx.fillStyle = c.hazir ? GOLD : ICE; ctx.fillText(c.hazir ? "REHBER HAZIR · GİT" : "DİZİNDE GÖR", P[0][0], P[0][1] + 20); }
-          // geri sayım radarı ile uyum: yaklaşan Erasmus+ çağrısı varsa halka nabzı
+          if (parla > 0) { var pr2 = 1 - parla; ctx.strokeStyle = "rgba(255,204,0," + parla * 0.8 + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 6 + pr2 * 46, 0, 6.2832); ctx.stroke(); }
+          var ya = ease(clamp(kur - 1.1, 0, 1)); if (ya <= 0) return;
+          var fs = lerp(Math.max(9, Math.min(11, w / 56)), 15, c.h); ctx.font = (c.h > 0.5 ? "600 " : "500 ") + fs + "px " + (c.h > 0.5 ? BODY : MONO); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+          ctx.fillStyle = c.h > 0.5 || parla > 0.3 ? "#fff" : "rgba(163,179,217," + (0.75 * dim * ya) + ")"; ctx.globalAlpha = ya; ctx.fillText(c.ad, P[0][0], P[0][1] - 11 - 17 * c.h);
+          if (c.h > 0.5) { ctx.font = "500 10px " + MONO; ctx.fillStyle = c.hazir ? GOLD : ICE; ctx.globalAlpha = (c.h - 0.5) * 2; ctx.fillText(c.hazir ? "REHBER HAZIR · GİT" : "DİZİNDE GÖR", P[0][0], P[0][1] - 13); }
+          ctx.globalAlpha = 1;
+          // yaklaşan Erasmus+ çağrısı: kalp atışı (çift vuruş) + gün sayacı
           if (upc && /Erasmus/.test(c.ad)) {
-            var pr = (t * 0.6) % 1; ctx.strokeStyle = "rgba(255,204,0," + (1 - pr) * 0.8 + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 8 + pr * 26, 0, 6.2832); ctx.stroke();
-            var gun = Math.ceil((Date.parse(upc.tarih) - Date.now()) / 864e5); ctx.font = "600 10px " + MONO; ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.fillText("yaklaşan çağrı: " + gun + " gün", P[0][0], P[0][1] + (on ? 34 : 20));
+            var kb = (t * 0.9) % 1, v1 = seg(kb, 0, 0.45), v2 = seg(kb, 0.18, 0.7);
+            [v1, v2].forEach(function (v) { if (v <= 0 || v >= 1) return; ctx.strokeStyle = "rgba(255,204,0," + (1 - v) * 0.8 + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 8 + v * 28, 0, 6.2832); ctx.stroke(); });
+            var gun = Math.ceil((Date.parse(upc.tarih) - Date.now()) / 864e5); ctx.font = "600 10px " + MONO; ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.fillText("yaklaşan çağrı: " + gun + " gün", P[0][0], P[0][1] + (c.h > 0.5 ? 38 : 22));
           }
         });
+        // kayan yıldızın kendisi (uçuş 0,9 sn)
+        if (hedefI >= 0 && kf < 0.9 && geo[hedefI] && !reduce) {
+          var g = geo[hedefI], u = ease(kf / 0.9), yon = kn % 2 ? 1 : -1, bx = g[0] + yon * w * 0.55, by = g[1] - h * 0.6;
+          var x1 = lerp(bx, g[0], u), y1 = lerp(by, g[1], u), u0 = Math.max(0, u - 0.16), x0 = lerp(bx, g[0], u0), y0 = lerp(by, g[1], u0);
+          var gr = ctx.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, "rgba(255,204,0,0)"); gr.addColorStop(1, "rgba(255,244,200,.95)");
+          ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+          glow(ctx, x1, y1, 12, GOLD, 0.9);
+        }
       }
     };
   }
