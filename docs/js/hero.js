@@ -185,15 +185,15 @@
           ctx.globalAlpha = 1;
           if (parla > 0) { var pr2 = 1 - parla; ctx.strokeStyle = "rgba(255,204,0," + parla * 0.8 + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 6 + pr2 * 46, 0, 6.2832); ctx.stroke(); }
           var ya = ease(clamp(kur - 1.1, 0, 1)); if (ya <= 0) return;
-          var fs = lerp(Math.max(9, Math.min(11, w / 56)), 15, c.h); ctx.font = (c.h > 0.5 ? "600 " : "500 ") + fs + "px " + (c.h > 0.5 ? BODY : MONO); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-          ctx.fillStyle = c.h > 0.5 || parla > 0.3 ? "#fff" : "rgba(163,179,217," + (0.75 * dim * ya) + ")"; ctx.globalAlpha = ya; ctx.fillText(c.ad, P[0][0], P[0][1] - 11 - 17 * c.h);
-          if (c.h > 0.5) { ctx.font = "500 10px " + MONO; ctx.fillStyle = c.hazir ? GOLD : ICE; ctx.globalAlpha = (c.h - 0.5) * 2; ctx.fillText(c.hazir ? "REHBER HAZIR · GİT" : "DİZİNDE GÖR", P[0][0], P[0][1] - 13); }
+          var fs = lerp(Math.max(9, Math.min(11, w / 56)), LITE ? 18 : 22, c.h); ctx.font = (c.h > 0.5 ? "600 " : "500 ") + fs + "px " + (c.h > 0.5 ? BODY : MONO); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+          ctx.fillStyle = c.h > 0.5 || parla > 0.3 ? "#fff" : "rgba(163,179,217," + (0.75 * dim * ya) + ")"; ctx.globalAlpha = ya; ctx.fillText(c.ad, P[0][0], P[0][1] - 11 - 22 * c.h);
+          if (c.h > 0.5) { ctx.font = "600 13px " + MONO; ctx.fillStyle = c.hazir ? GOLD : ICE; ctx.globalAlpha = (c.h - 0.5) * 2; ctx.fillText(c.hazir ? "REHBER HAZIR · GİT" : "DİZİNDE GÖR", P[0][0], P[0][1] - 14); }
           ctx.globalAlpha = 1;
           // yaklaşan Erasmus+ çağrısı: kalp atışı (çift vuruş) + gün sayacı
           if (upc && /Erasmus/.test(c.ad)) {
             var kb = (t * 0.9) % 1, v1 = seg(kb, 0, 0.45), v2 = seg(kb, 0.18, 0.7);
             [v1, v2].forEach(function (v) { if (v <= 0 || v >= 1) return; ctx.strokeStyle = "rgba(255,204,0," + (1 - v) * 0.8 + ")"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(P[0][0], P[0][1], 8 + v * 28, 0, 6.2832); ctx.stroke(); });
-            var gun = Math.ceil((Date.parse(upc.tarih) - Date.now()) / 864e5); ctx.font = "600 10px " + MONO; ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.fillText("yaklaşan çağrı: " + gun + " gün", P[0][0], P[0][1] + (c.h > 0.5 ? 38 : 22));
+            var gun = Math.ceil((Date.parse(upc.tarih) - Date.now()) / 864e5); ctx.font = "600 " + lerp(10, 13, c.h) + "px " + MONO; ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.fillText("yaklaşan çağrı: " + gun + " gün", P[0][0], P[0][1] + (c.h > 0.5 ? 38 : 22));
           }
         });
         // kayan yıldızın kendisi (uçuş 0,9 sn)
