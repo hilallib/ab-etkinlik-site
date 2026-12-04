@@ -1200,3 +1200,13 @@ html.reduce .kmd-r, html.reduce .kmd-r::after { transition: none; } html.reduce 
 html.reduce .kmd-kutu, html.reduce .kmd-kutu::before, html.reduce .kmd-g, html.reduce .kmd-o, html.reduce .kmd-o::after, html.reduce .kmd-kure { animation: none !important; transition: none !important; }
 #yollar .doors { grid-template-columns: repeat(2, 1fr); }
 #yollar .wa-mini { display: none; }
+/* Telefonda da yol göstergeleri (05.12.2026): sol kenarda ince ray (yalnız gösterge, yazısız) + alttaki durak çizgisinde etkin durağın adı */
+@media (max-width: 1179px) {
+  .rail.ready { display: block; left: 7px; top: calc(var(--hud-h) + 76px); bottom: 104px; pointer-events: none; }
+  .rail li { left: -3px; margin-top: 3px; } .rail a { width: 7px; height: 7px; box-shadow: inset 0 0 0 1px var(--signal); } .rail a span { display: none; }
+  .rail li.is-on a { transform: scale(1.5); }
+}
+@media (max-width: 900px) {
+  .yol-wp li.is-on button { font-size: .5625rem; letter-spacing: .1em; white-space: nowrap; color: var(--gold); }
+  .yol-wp li:nth-last-child(-n+2).is-on button { direction: rtl; width: 13px; }
+}
