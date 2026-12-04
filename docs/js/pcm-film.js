@@ -1,47 +1,25 @@
-/* PCM filmi: problem ağacı → amaç ağacı → mantıksal çerçeve → 12 yıldızlı AB çemberi.
-   Her kare yalnız zamana (t, saniye) bağlıdır: draw(ctx, t, size).
-   Bu sayede aynı kod cinecode ile kare kare MP4'e çevrilebilir.
-   Adres parametreleri: ?t=12.5 → o karede durur. */
+/* PCM filmi v2 (04.12.2026): Samanyolu → gezegenler yörüngede → mantıksal çerçeve → hepsi Dünya'da toplanır.
+   Hikâye: dağınık fikirler (yıldız tozu) → her fikir yörüngesini bulur (12 gezegen, 4 yörünge = çerçevenin 4 satırı)
+   → mantıksal çerçeve (DEĞİŞMEDİ) → 12 nokta Dünya'ya iner, 12 yıldız halkası, "Senin projen".
+   Her kare yalnız zamana (t, saniye) bağlıdır: draw(ctx, t, size) → cinecode ile MP4'e çevrilebilir.
+   Adres parametreleri: ?t=12.5 → o karede durur. Önceki sürüm (ağaçlar): _eski/pcm-film-2026-12-04/. */
 (function () {
   "use strict";
 
+  var KOK = (function () { var s = document.currentScript; return s && s.src ? s.src.replace(/[^\/]*$/, "") : ""; })();
   var DUR = 22;            // döngü süresi (sn)
   var S = 720;             // çizim uzayı
   var GOLD = "#FFCC00";
   var WHITE = "#FFFFFF";
-  var BLUE = "#020A24";   // içi boş düğümün dolgusu = sayfa zemini
   var DISPLAY = '"Unbounded", "Arial Black", sans-serif';
   var BODY = '"Instrument Sans", "Helvetica Neue", Arial, sans-serif';
+  var MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+  var LITE = window.innerWidth < 760 || (window.matchMedia && matchMedia("(pointer: coarse)").matches);
 
   // Aşama sınırları
-  var P = { tree: 0, flip: 4.6, grid: 8.6, ring: 13.0, fold: 16.2, stars: 17.4, fade: 21.2 };
+  var P = { tree: 0, flip: 4.6, grid: 8.6, ring: 13.0, stars: 17.0, fade: 21.2 };
 
-  // 12 düğüm: 3 sonuç, 1 ana problem, 3 neden, 5 alt neden
-  var nodes = [
-    { x: 170, y: 140, kind: "effect", parent: 3 },
-    { x: 360, y: 112, kind: "effect", parent: 3 },
-    { x: 550, y: 140, kind: "effect", parent: 3 },
-    { x: 360, y: 300, kind: "core", parent: -1 },
-    { x: 170, y: 460, kind: "cause", parent: 3 },
-    { x: 360, y: 482, kind: "cause", parent: 3 },
-    { x: 550, y: 460, kind: "cause", parent: 3 },
-    { x: 100, y: 612, kind: "sub", parent: 4 },
-    { x: 232, y: 628, kind: "sub", parent: 4 },
-    { x: 360, y: 640, kind: "sub", parent: 5 },
-    { x: 488, y: 628, kind: "sub", parent: 6 },
-    { x: 620, y: 612, kind: "sub", parent: 6 }
-  ];
-  var appear = [0.9, 1.1, 1.3, 0.3, 1.6, 1.8, 2.0, 2.5, 2.65, 2.8, 2.95, 3.1];
-
-  var Z = [-60, -60, -60, 0, 40, 40, 40, 90, 90, 90, 90, 90];
-  var labels = {
-    effect: ["Sonuç", "Genel amaç"],
-    core: ["Ana problem", "Özel amaç"],
-    cause: ["Neden", "Beklenen sonuç"],
-    sub: ["", ""]
-  };
-
-  // Mantıksal çerçeve ızgarası: 4 satır × 4 sütun; düğümler sağdaki 3 sütuna yerleşir
+  // Mantıksal çerçeve ızgarası: 4 satır × 4 sütun; noktalar sağdaki 3 sütuna yerleşir
   var G = { x: 70, y: 150, w: 580, h: 440, col0: 160 };
   var rows = ["Genel amaç", "Özel amaç", "Sonuçlar", "Faaliyetler"];
   var cols = ["Gösterge", "Doğrulama", "Varsayım"];
@@ -50,17 +28,13 @@
     var cw = (G.w - G.col0) / 3, rh = G.h / 4;
     return { x: G.x + G.col0 + cw * c + cw / 2, y: G.y + rh * r + rh / 2 };
   }
-  function ringPos(i) {
-    var a = -Math.PI / 2 + i * Math.PI / 6;
-    return { x: 360 + Math.cos(a) * 220, y: 360 + Math.sin(a) * 220 };
-  }
 
   // yardımcılar
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function seg(t, a, b) { return clamp((t - a) / (b - a)); }
   function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function lerp(a, b, k) { return a + (b - a) * k; }
-
+  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function star(ctx, x, y, R, rot) {
     ctx.beginPath();
     for (var k = 0; k < 10; k++) {
@@ -70,41 +44,99 @@
     }
     ctx.closePath();
   }
+  function glow2(ctx, x, y, r, col, a) { if (a <= 0 || r <= 0) return; var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); ctx.restore(); }
+  function altyazi(ctx, text, a) {
+    if (a <= 0.01) return;
+    ctx.save(); ctx.globalAlpha *= a; ctx.font = "600 15px " + MONO; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var w = ctx.measureText(text).width + 30, h = 30, x0 = 360 - w / 2, y0 = 672 - h / 2, c = 9;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w - c, y0); ctx.lineTo(x0 + w, y0 + c); ctx.lineTo(x0 + w, y0 + h); ctx.lineTo(x0, y0 + h); ctx.closePath();
+    ctx.fillStyle = "rgba(2,10,36,.78)"; ctx.fill(); ctx.strokeStyle = "rgba(95,160,255,.8)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = "#BFD8FF"; ctx.fillText(text, 360, 673); ctx.restore();
+  }
 
-  // --- yeni: derinlikli problem/amaç ağacı ve başvuru formu sayfaları ---
-  var WARN = [255, 106, 77], GOLDC = [255, 204, 0], MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
-  function mixc(k, a) { var c = [lerp(WARN[0], GOLDC[0], k), lerp(WARN[1], GOLDC[1], k), lerp(WARN[2], GOLDC[2], k)]; return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a + ")"; }
-  var LITE = window.innerWidth < 760 || (window.matchMedia && matchMedia("(pointer: coarse)").matches);
-  function proj(x, y, z, a) {   // dikey eksen etrafında hafif dönüş; a=0 iken kimlik dönüşümü
-    var dx = x - 360, ca = Math.cos(a), sa = Math.sin(a), zr = z * ca - dx * sa, f = 1 / (1 + (zr - z) / 900);
-    return { x: 360 + dx * ca * f + z * sa * 0.25 * f + (z * sa) * 0 , y: 360 + (y - 360) * f, f: f };
+  // ---- gökyüzü düzlemi: eğik (0,5 basık, -0,42 rad dönük) ----
+  var CX = 360, CY = 348, TILT = 0.6, ROT = -0.42, cR = Math.cos(ROT), sR = Math.sin(ROT);
+  function duzlem(r, th) { var x = Math.cos(th) * r, y = Math.sin(th) * r * TILT; return { x: CX + x * cR - y * sR, y: CY + x * sR + y * cR, d: Math.sin(th) }; }
+
+  // Samanyolu: iki kollu sarmal
+  var NG = LITE ? 220 : 420;
+  function galaksi(i, t) {
+    var r = 12 + Math.pow(rnd(i), 0.62) * 320, arm = i % 2;
+    var th = arm * Math.PI + r * 0.0165 + (rnd(i + 500) - 0.5) * 0.95 + t * (0.07 + 14 / (r + 50));
+    return duzlem(r, th);
   }
-  function vein(a, b, side) {  // organik eğri kontrol noktası
-    return { x: lerp(a.x, b.x, side ? 0.12 : 0.5), y: lerp(a.y, b.y, side ? 0.6 : 0.2) };
-  }
-  function qpt(a, c, b, k) { var u = 1 - k; return { x: u * u * a.x + 2 * u * k * c.x + k * k * b.x, y: u * u * a.y + 2 * u * k * c.y + k * k * b.y }; }
-  function plate(ctx, x, y, text, k, alpha) {
-    if (alpha <= 0.01 || !text) return;
-    ctx.save(); ctx.globalAlpha *= alpha; ctx.font = "600 12px " + MONO; var w = ctx.measureText(text).width + 18, h = 22, x0 = x - w / 2, y0 = y - h / 2, c = 7;
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w - c, y0); ctx.lineTo(x0 + w, y0 + c); ctx.lineTo(x0 + w, y0 + h); ctx.lineTo(x0, y0 + h); ctx.closePath();
-    ctx.fillStyle = "rgba(2,10,36,.82)"; ctx.fill(); ctx.strokeStyle = mixc(k, 0.9); ctx.lineWidth = 1.3; ctx.stroke();
-    ctx.fillStyle = mixc(k, 1); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, x, y + 1); ctx.restore();
-  }
-  function glow2(ctx, x, y, r, col, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); ctx.restore(); }
-  var PAGES = ["Gerekçe", "Faaliyetler", "Bütçe", "Etki"];
-  function tick(ctx, x, y, k) { if (k <= 0) return; ctx.save(); ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); var p = [[x - 8, y], [x - 2, y + 7], [x + 10, y - 8]], tot = 2, d = k * tot; ctx.moveTo(p[0][0], p[0][1]);
-    var s1 = Math.min(1, d); ctx.lineTo(lerp(p[0][0], p[1][0], s1), lerp(p[0][1], p[1][1], s1)); if (d > 1) { var s2 = Math.min(1, d - 1); ctx.lineTo(lerp(p[1][0], p[2][0], s2), lerp(p[1][1], p[2][1], s2)); } ctx.stroke(); ctx.restore(); }
-  function page(ctx, i, t, alpha, pos, sc) {
-    var w = 200 * sc, h = 270 * sc, x0 = pos.x - w / 2, y0 = pos.y - h / 2, c = 22 * sc;
+
+  // 12 gezegen: 4 yörünge × 3 (yörünge o = çerçevenin o. satırı)
+  var RO = [96, 158, 220, 282], HIZ = [0.55, 0.38, 0.27, 0.2];
+  var GZ = [
+    { r: 9,  a: "#EAF0FF", b: "#3D5FA8" }, { r: 11, a: "#FFE38A", b: "#8A5A00" }, { r: 8,  a: "#8FB8FF", b: "#12307A" },
+    { r: 14, a: "#5FA0FF", b: "#0A2470", bant: 1 }, { r: 10, a: "#BFD8FF", b: "#274B9C" }, { r: 12, a: "#FFCC00", b: "#7A4E00" },
+    { r: 17, a: "#DCE8FF", b: "#28468F", halka: 1 }, { r: 11, a: "#3D8BFF", b: "#061A52" }, { r: 13, a: "#B9A6FF", b: "#3A2A86" },
+    { r: 12, a: "#9CC4FF", b: "#16357F", bant: 1 }, { r: 15, a: "#FFD84D", b: "#7A4E00" }, { r: 10, a: "#EAF0FF", b: "#30509E" }
+  ];
+  function yorunge(i, t) { var o = Math.floor(i / 3); return duzlem(RO[o], i * 2.094 + o * 0.7 + t * HIZ[o]); }
+  function gezegen(ctx, x, y, r, st, alpha) {
+    if (alpha <= 0.01 || r <= 0.3) return;
+    var dx = CX - x, dy = CY - y, dl = Math.sqrt(dx * dx + dy * dy) || 1; dx /= dl; dy /= dl;   // ışık güneşten gelir
     ctx.save(); ctx.globalAlpha *= alpha;
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w - c, y0); ctx.lineTo(x0 + w, y0 + c); ctx.lineTo(x0 + w, y0 + h); ctx.lineTo(x0, y0 + h); ctx.closePath();
-    var g = ctx.createLinearGradient(x0, y0, x0 + w, y0 + h); g.addColorStop(0, "rgba(61,139,255,.28)"); g.addColorStop(1, "rgba(6,26,82,.86)"); ctx.fillStyle = g; ctx.fill();
-    ctx.strokeStyle = "rgba(95,160,255,.95)"; ctx.lineWidth = 1.6; ctx.stroke();
-    ctx.fillStyle = GOLD; ctx.font = "600 " + Math.round(14 * sc) + "px " + MONO; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(PAGES[i].toUpperCase(), x0 + 16 * sc, y0 + 26 * sc);
-    ctx.fillStyle = "rgba(191,216,255,.55)"; for (var r = 0; r < 6; r++) ctx.fillRect(x0 + 16 * sc, y0 + (58 + r * 26) * sc, (r % 3 === 2 ? 90 : 160 - (r % 2) * 22) * sc, 5 * sc);
-    ctx.strokeStyle = "rgba(255,204,0,.5)"; ctx.lineWidth = 1.2; ctx.strokeRect(x0 + (w - 34 * sc) - 14 * sc, y0 + h - 38 * sc, 34 * sc, 22 * sc);
+    glow2(ctx, x, y, r * 2.4, st.a, 0.28);
+    if (st.halka) { ctx.strokeStyle = "rgba(234,240,255,.55)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, r * 1.9, r * 0.55, ROT, Math.PI * 0.02, Math.PI * 0.98); ctx.stroke(); }
+    var g = ctx.createRadialGradient(x + dx * r * 0.45, y + dy * r * 0.45, r * 0.1, x, y, r);
+    g.addColorStop(0, st.a); g.addColorStop(0.55, st.a); g.addColorStop(1, st.b);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    if (st.bant) { ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.clip(); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = r * 0.22; for (var b = -1; b <= 1; b += 2) { ctx.beginPath(); ctx.ellipse(x, y + b * r * 0.38, r * 1.2, r * 0.28, ROT, 0, 6.2832); ctx.stroke(); } ctx.restore(); }
+    if (st.halka) { ctx.strokeStyle = "rgba(234,240,255,.85)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, r * 1.9, r * 0.55, ROT, Math.PI * 1.02, Math.PI * 1.98, true); ctx.stroke(); }
     ctx.restore();
   }
+
+  // ---- Dünya ----
+  var EX = 360, EY = 306, ER = 150, RR = 226;
+  function orto(lon, lat, lon0, lat0) {
+    var l = (lon - lon0) * 0.0174533, p = lat * 0.0174533, p0 = lat0 * 0.0174533;
+    var cp = Math.cos(p), sp = Math.sin(p), c0 = Math.cos(p0), s0 = Math.sin(p0), cl = Math.cos(l);
+    var cc = s0 * sp + c0 * cp * cl; if (cc < 0) return null;
+    return { x: cp * Math.sin(l), y: c0 * sp - s0 * cp * cl, c: cc };
+  }
+  function dunya(ctx, t, k, alpha) {
+    if (alpha <= 0.01) return;
+    var R = ER * (0.25 + 0.75 * k), lon0 = 20 + (t - P.ring) * 2.2, lat0 = 34;
+    ctx.save(); ctx.globalAlpha *= alpha;
+    glow2(ctx, EX, EY, R * 1.55, "rgba(95,160,255,.55)", 0.9);
+    var g = ctx.createRadialGradient(EX - R * 0.38, EY - R * 0.42, R * 0.05, EX, EY, R);
+    g.addColorStop(0, "#2F6FE6"); g.addColorStop(0.55, "#0D2C86"); g.addColorStop(1, "#040F3A");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(EX, EY, R, 0, 6.2832); ctx.fill();
+    var K = window.KARA;
+    if (K) {
+      var adim = LITE ? 4 : 2;
+      for (var i = 0; i < K.length; i += adim) {
+        var q = orto(K[i], K[i + 1], lon0, lat0); if (!q) continue;
+        var ds = (1.1 + 1.1 * q.c) * (R / ER);
+        ctx.fillStyle = "rgba(234,240,255," + (0.3 + 0.6 * q.c).toFixed(2) + ")";
+        ctx.fillRect(EX + q.x * R - ds / 2, EY - q.y * R - ds / 2, ds, ds);
+      }
+    }
+    // Türkiye → Brüksel: proje gider
+    var yol = ease(seg(t, P.ring + 2.6, P.ring + 4.4));
+    var tr = orto(33, 39, lon0, lat0), br = orto(4.35, 50.85, lon0, lat0);
+    if (tr && br && k > 0.9) {
+      if (yol > 0) {
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath();
+        for (var s = 0; s <= 24 * yol; s++) { var u = s / 24, q2 = orto(lerp(33, 4.35, u), lerp(39, 50.85, u), lon0, lat0); if (!q2) continue; var lift = 1 + 0.16 * Math.sin(u * Math.PI); ctx[s ? "lineTo" : "moveTo"](EX + q2.x * R * lift, EY - q2.y * R * lift); }
+        ctx.stroke();
+        glow2(ctx, EX + br.x * R, EY - br.y * R, 12, "rgba(255,204,0,.95)", seg(yol, 0.85, 1));
+      }
+      var nab = 1 + 0.3 * Math.sin(t * 3);
+      glow2(ctx, EX + tr.x * R, EY - tr.y * R, 13 * nab, "rgba(255,204,0,.95)", 1);
+      ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(EX + tr.x * R, EY - tr.y * R, 3.2, 0, 6.2832); ctx.fill();
+    }
+    // gece yüzü + kenar ışığı
+    var sh = ctx.createRadialGradient(EX - R * 0.5, EY - R * 0.55, R * 0.6, EX, EY, R * 1.02);
+    sh.addColorStop(0, "rgba(2,10,36,0)"); sh.addColorStop(1, "rgba(2,10,36,.62)");
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(EX, EY, R, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = "rgba(191,216,255,.7)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(EX, EY, R, 0, 6.2832); ctx.stroke();
+    ctx.restore();
+  }
+  function ringPos(i) { var a = -Math.PI / 2 + i * Math.PI / 6; return { x: EX + Math.cos(a) * RR, y: EY + Math.sin(a) * RR }; }
 
   function draw(ctx, t, size) {
     t = ((t % DUR) + DUR) % DUR;
@@ -115,58 +147,32 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
+    var galIn = ease(seg(t, 0, 1.8));
+    var gzK = ease(seg(t, P.flip, P.flip + 1.6));          // samanyolu → güneş sistemi
     var gridIn = ease(seg(t, P.grid, P.grid + 1.6));
     var gridOut = ease(seg(t, P.ring, P.ring + 1.2));
-    var treeOut = gridIn;
     var fadeAll = 1 - seg(t, P.fade, DUR - 0.1);
-    var rot = Math.sin(t * 0.55) * 0.24 * (1 - gridIn);   // hafif 3B eğim (ızgaraya geçerken düzleşir)
+    var i;
 
-    ctx.globalAlpha = fadeAll;
-
-    // altın tarama dalgası (problem -> amaç dönüşümü)
-    var sweepK = ease(seg(t, P.flip, P.flip + 3.2));
-    var sweepY = lerp(700, 60, sweepK);
-    if (sweepK > 0 && sweepK < 1) {
-      ctx.save();
-      ctx.globalAlpha = fadeAll * 0.9 * Math.sin(sweepK * Math.PI);
-      var gr = ctx.createLinearGradient(0, sweepY - 70, 0, sweepY + 4);
-      gr.addColorStop(0, "rgba(255,204,0,0)");
-      gr.addColorStop(1, "rgba(255,204,0,0.30)");
-      ctx.fillStyle = gr;
-      ctx.fillRect(20, sweepY - 70, 680, 74);
-      ctx.fillStyle = GOLD;
-      ctx.fillRect(20, sweepY, 680, 2);
-      ctx.restore();
+    // 1) yıldız tozu (sonraki sahnelerde sönük arka plan olarak kalır)
+    var tozA = galIn * lerp(1, 0.3, gzK) * lerp(1, 0.35, gridIn);
+    ctx.save(); ctx.globalAlpha = fadeAll * tozA;
+    glow2(ctx, CX, CY, 150, "rgba(120,170,255,.35)", 1 - gzK);
+    for (i = 0; i < NG; i++) {
+      var gp = galaksi(i, t), sc = lerp(0.35, 1, galIn);
+      var gx = CX + (gp.x - CX) * sc, gy = CY + (gp.y - CY) * sc;
+      var tw = 0.55 + 0.45 * Math.sin(t * 1.7 + i * 2.3), sz = 0.9 + rnd(i + 9) * 1.9;
+      ctx.fillStyle = i % 9 === 0 ? "rgba(255,221,102," + tw.toFixed(2) + ")" : "rgba(214,230,255," + tw.toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(gx, gy, sz, 0, 6.2832); ctx.fill();
     }
-    var flipK = function (n) { return t >= P.grid ? 1 : ease(seg(sweepY, n.y + 2, n.y - 40)); };
+    ctx.restore();
 
-    // zemin: kök gölgesi (problem ağacı)
-    if (treeOut < 1) {
-      ctx.save(); var kk0 = flipK({ y: 640 });
-      glow2(ctx, 360, 520, 260, mixc(kk0, 0.22), (1 - treeOut) * ease(seg(t, 0.2, 1.8)) * fadeAll);
-      ctx.restore();
-    }
-
-    // damarlar (kenarlar): organik eğriler, nabız
-    if (treeOut < 1) {
-      ctx.save(); ctx.globalAlpha = fadeAll * (1 - treeOut);
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i]; if (n.parent < 0) continue;
-        var pn = nodes[n.parent], pa = proj(pn.x, pn.y, Z[n.parent], rot), na = proj(n.x, n.y, Z[i], rot);
-        var g = ease(seg(t, appear[i] - 0.55, appear[i])); if (g <= 0) continue;
-        var up = n.y < pn.y, c = vein(pa, na, !up), kf = flipK({ y: Math.max(n.y, pn.y) });
-        var steps = 22, last = pa;
-        ctx.strokeStyle = mixc(kf, up ? 0.7 : 0.9); ctx.lineWidth = (up ? 2 : 2.8) * pa.f;
-        if (!LITE) { ctx.shadowColor = mixc(kf, 0.9); ctx.shadowBlur = 8; }
-        ctx.beginPath(); ctx.moveTo(pa.x, pa.y);
-        for (var q = 1; q <= steps * g; q++) { last = qpt(pa, c, na, q / steps); ctx.lineTo(last.x, last.y); }
-        ctx.stroke(); ctx.shadowBlur = 0;
-        // ışık nabzı: problemde yukarıdan aşağı (kökler), amaçta aşağıdan yukarı
-        if (g >= 1) {
-          var ph = ((t * 0.55 + i * 0.37) % 1), pk = kf > 0.5 ? 1 - ph : ph, pp = qpt(pa, c, na, pk);
-          glow2(ctx, pp.x, pp.y, 11 * pa.f, mixc(kf, 0.95), 0.85);
-        }
-      }
+    // 2) çekirdek → güneş, yörüngeler
+    var gunA = galIn * (1 - gridIn);
+    if (gunA > 0) {
+      ctx.save(); ctx.globalAlpha = fadeAll * gunA;
+      ctx.strokeStyle = "rgba(95,160,255,.38)"; ctx.lineWidth = 1.1;
+      for (var o = 0; o < 4; o++) { var ok = ease(seg(t, P.flip + 0.2 + o * 0.2, P.flip + 1.5 + o * 0.2)); if (ok <= 0) continue; ctx.beginPath(); ctx.ellipse(CX, CY, RO[o], RO[o] * TILT, ROT, 0, 6.2832 * ok); ctx.stroke(); }
       ctx.restore();
     }
 
@@ -179,119 +185,85 @@
       ctx.lineWidth = 1.5;
       var rh = G.h / 4, cw = (G.w - G.col0) / 3;
       var draw1 = ease(seg(t, P.grid + 0.2, P.grid + 1.8));
-      for (var r = 0; r <= 4; r++) {
-        ctx.beginPath();
-        ctx.moveTo(G.x, G.y + rh * r);
-        ctx.lineTo(G.x + G.w * draw1, G.y + rh * r);
-        ctx.stroke();
-      }
+      for (var r = 0; r <= 4; r++) { ctx.beginPath(); ctx.moveTo(G.x, G.y + rh * r); ctx.lineTo(G.x + G.w * draw1, G.y + rh * r); ctx.stroke(); }
       var xs = [G.x, G.x + G.col0, G.x + G.col0 + cw, G.x + G.col0 + cw * 2, G.x + G.w];
-      for (var c = 0; c < xs.length; c++) {
-        ctx.beginPath();
-        ctx.moveTo(xs[c], G.y);
-        ctx.lineTo(xs[c], G.y + G.h * draw1);
-        ctx.stroke();
-      }
+      for (var c = 0; c < xs.length; c++) { ctx.beginPath(); ctx.moveTo(xs[c], G.y); ctx.lineTo(xs[c], G.y + G.h * draw1); ctx.stroke(); }
       var txt = ease(seg(t, P.grid + 1.0, P.grid + 2.0));
       ctx.globalAlpha = fadeAll * gridA * txt;
-      ctx.fillStyle = WHITE;
-      ctx.font = "600 17px " + BODY;
-      ctx.textAlign = "left";
+      ctx.fillStyle = WHITE; ctx.font = "600 17px " + BODY; ctx.textAlign = "left";
       for (r = 0; r < 4; r++) ctx.fillText(rows[r], G.x + 14, G.y + rh * r + rh / 2);
-      ctx.textAlign = "center";
-      ctx.fillStyle = GOLD;
-      ctx.font = "600 16px " + BODY;
+      ctx.textAlign = "center"; ctx.fillStyle = GOLD; ctx.font = "600 16px " + BODY;
       for (c = 0; c < 3; c++) ctx.fillText(cols[c], G.x + G.col0 + cw * c + cw / 2, G.y - 22);
       ctx.restore();
     }
 
-    // düğümler
-    for (i = 0; i < nodes.length; i++) {
-      var n2 = nodes[i];
-      var a = ease(seg(t, appear[i] - 0.25, appear[i] + 0.15));
-      if (a <= 0) continue;
-      var stg = i * 0.07;
-      var kG = ease(seg(t, P.grid + stg, P.grid + 1.5 + stg));
-      var kR = ease(seg(t, P.ring + stg * 0.5, P.ring + 1.2 + stg * 0.5));
-      var c1 = cell(i), pj = proj(n2.x, n2.y, Z[i], rot);
-      var x = lerp(pj.x, c1.x, kG), y = lerp(pj.y, c1.y, kG);
-      var fill = flipK(n2);
-      var baseR = n2.kind === "core" ? 17 : n2.kind === "sub" ? 8 : 12;
-      var rad = lerp(baseR * pj.f, 7, kG) * a;
+    // Dünya (gelen noktaların arkasında büyür)
+    var dunK = ease(seg(t, P.ring + 0.5, P.ring + 2.6));
+    if (t >= P.ring) dunya(ctx, t, dunK, fadeAll * ease(seg(t, P.ring + 0.3, P.ring + 1.4)));
 
+    // 3) gezegenler: tozdan doğar → yörünge → çerçeve hücresi → Dünya
+    var sira = []; for (i = 0; i < 12; i++) sira.push(i);
+    var poz = []; for (i = 0; i < 12; i++) poz.push(yorunge(i, t));
+    sira.sort(function (a, b) { return poz[a].d - poz[b].d; });
+    var gunCizildi = false;
+    function gunes() {
+      if (gunCizildi || gunA <= 0) return; gunCizildi = true;
+      ctx.save(); ctx.globalAlpha = fadeAll * gunA; var gp2 = 1 + 0.06 * Math.sin(t * 2.1);
+      glow2(ctx, CX, CY, lerp(70, 86, gzK) * gp2, "rgba(255,214,90,.85)", 1);
+      ctx.fillStyle = "#FFE9A6"; ctx.beginPath(); ctx.arc(CX, CY, lerp(7, 21, gzK), 0, 6.2832); ctx.fill();
+      ctx.restore();
+    }
+    for (var n = 0; n < 12; n++) {
+      i = sira[n];
+      if (poz[i].d >= 0) gunes();
+      var st = GZ[i], stg = i * 0.07;
+      var dog = ease(seg(t, P.flip + 0.3 + i * 0.09, P.flip + 1.7 + i * 0.09));
+      if (dog <= 0) continue;
+      var kG = ease(seg(t, P.grid + stg, P.grid + 1.5 + stg));
+      var kR = ease(seg(t, P.ring + 0.6 + stg, P.ring + 2.4 + stg));
+      var tohum = galaksi(i * 23 + 5, t), c1 = cell(i);
+      var x = lerp(lerp(tohum.x, poz[i].x, dog), c1.x, kG), y = lerp(lerp(tohum.y, poz[i].y, dog), c1.y, kG);
       if (kG <= 0) {
-        // problem / amaç düğümü: derinlikli, ince nabızlı
-        ctx.save(); ctx.globalAlpha = fadeAll;
-        var pul = 1 + 0.12 * Math.sin(t * 2.4 + i);
-        glow2(ctx, x, y, rad * 3.2 * pul, mixc(fill, 0.55), a);
-        ctx.fillStyle = BLUE; ctx.strokeStyle = mixc(fill, 1); ctx.lineWidth = 2.4;
-        ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = mixc(fill, 1); ctx.beginPath(); ctx.arc(x, y, rad * (0.35 + 0.65 * fill), 0, 6.2832); ctx.fill();
-        // çiçeklenme: dönüşürken ışık huzmeleri
-        if (fill > 0.04 && fill < 0.98) { ctx.strokeStyle = "rgba(255,204,0," + (0.8 * Math.sin(fill * Math.PI)) + ")"; ctx.lineWidth = 1.6; for (var rr = 0; rr < 8; rr++) { var ang = rr * 0.7854 + 0.3; ctx.beginPath(); ctx.moveTo(x + Math.cos(ang) * rad * 1.4, y + Math.sin(ang) * rad * 1.4); ctx.lineTo(x + Math.cos(ang) * rad * (1.4 + 2.2 * Math.sin(fill * Math.PI)), y + Math.sin(ang) * rad * (1.4 + 2.2 * Math.sin(fill * Math.PI))); ctx.stroke(); } }
-        ctx.restore();
-        var L = labels[n2.kind];
-        if (L[0]) {
-          var ly = n2.kind === "effect" ? y - 30 : y + (n2.kind === "core" ? 40 : 28);
-          ctx.save(); ctx.globalAlpha = fadeAll * a;
-          plate(ctx, x, ly, fill > 0.5 ? L[1] : L[0], fill, 1);
-          ctx.restore();
-        }
+        ctx.save(); ctx.globalAlpha = fadeAll; gezegen(ctx, x, y, st.r * 1.4 * dog, st, Math.min(1, dog * 1.6)); ctx.restore();
       } else {
-        ctx.save();
-        ctx.globalAlpha = fadeAll * (1 - kR);
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = GOLD; ctx.fillStyle = BLUE;
-        ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = fadeAll * kG * (1 - kR);
+        var rad = lerp(st.r * 1.4, 7, kG), al = 1 - seg(kR, 0.82, 1);
+        if (kR > 0) {   // çerçeveden Dünya'ya sarmal iniş
+          var ddx = c1.x - EX, ddy = c1.y - EY, an = Math.atan2(ddy, ddx) + kR * 1.9, di = Math.sqrt(ddx * ddx + ddy * ddy) * (1 - kR);
+          x = EX + Math.cos(an) * di; y = EY + Math.sin(an) * di; rad = lerp(7, 3, kR);
+        }
+        ctx.save(); ctx.globalAlpha = fadeAll * al;
+        if (kG < 1) gezegen(ctx, x, y, rad, st, 1 - kG);
+        ctx.globalAlpha = fadeAll * al * kG;
+        if (kR > 0) glow2(ctx, x, y, 16, "rgba(255,204,0,.7)", 1);
+        ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = fadeAll * kG * (1 - gridOut);
         ctx.fillStyle = "rgba(255,255,255,0.75)";
         var lw = 70 * ease(seg(t, P.grid + 1.2 + stg, P.grid + 2.2 + stg));
-        ctx.fillRect(x + 14, y - 2, lw, 3);
-        ctx.fillRect(x + 14, y + 8, lw * 0.6, 3);
+        ctx.fillRect(c1.x + 14, c1.y - 2, lw, 3); ctx.fillRect(c1.x + 14, c1.y + 8, lw * 0.6, 3);
         ctx.restore();
-        var L2 = labels[n2.kind], labA = a * (1 - kG);
-        if (L2[0] && labA > 0.02) { ctx.save(); ctx.globalAlpha = fadeAll; plate(ctx, x, n2.kind === "effect" ? y - 30 : y + (n2.kind === "core" ? 40 : 28), L2[1], 1, labA); ctx.restore(); }
       }
     }
+    gunes();
 
-    // ---- BAŞVURU: hologram form sayfaları -> zarf -> 12 yıldız halkası ----
-    if (t >= P.ring) {
-      var fold = ease(seg(t, P.fold, P.fold + 1.1)), env = ease(seg(t, P.fold + 0.5, P.fold + 1.4)), fly = ease(seg(t, P.stars, P.stars + 1.2));
-      ctx.save(); ctx.globalAlpha = fadeAll;
-      for (var pi = 0; pi < 4; pi++) {
-        var appearK = ease(seg(t, P.ring + 0.4 + pi * 0.55, P.ring + 1.2 + pi * 0.55)), tickK = ease(seg(t, P.ring + 1.3 + pi * 0.55, P.ring + 2.0 + pi * 0.55));
-        if (appearK <= 0) continue;
-        var bx = 360 + (pi - 1.5) * 52, by = 360 + (pi - 1.5) * -12 + (1 - appearK) * 60;
-        var pos = { x: lerp(bx, 360, fold), y: lerp(by, 360, fold) }, sc = lerp(0.92 - (3 - pi) * 0.04, 0.34, fold);
-        var al = appearK * (1 - env);
-        page(ctx, pi, t, al, pos, sc);
-        if (fold < 0.3) { ctx.save(); ctx.globalAlpha *= al; tick(ctx, pos.x + 100 * sc - 34 * sc + 0, pos.y + 135 * sc - 27 * sc, tickK); ctx.restore(); }
-      }
-      // ışık zarfı
-      if (env > 0) {
-        var ey = 360 - fly * 8, ew = 150, eh = 100;
-        glow2(ctx, 360, ey, 140, "rgba(255,204,0,.5)", env * (1 - fly * 0.6));
-        ctx.globalAlpha = fadeAll * env * (1 - fly * 0.9); ctx.strokeStyle = GOLD; ctx.fillStyle = "rgba(6,26,82,.85)"; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.rect(360 - ew / 2, ey - eh / 2, ew, eh); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(360 - ew / 2, ey - eh / 2); ctx.lineTo(360, ey + 8); ctx.lineTo(360 + ew / 2, ey - eh / 2); ctx.stroke();
-      }
-      ctx.restore();
-      // 12 yıldız: zarftan çıkıp halkaya
-      var ringK = ease(seg(t, P.stars, P.stars + 2.6));
+    // alt yazılar
+    ctx.save(); ctx.globalAlpha = fadeAll;
+    altyazi(ctx, "Fikirler dağınık", seg(t, 1.0, 1.8) * (1 - seg(t, P.flip - 0.5, P.flip)));
+    altyazi(ctx, "Her fikir yörüngesini buluyor", seg(t, P.flip + 0.9, P.flip + 1.6) * (1 - seg(t, P.grid - 0.5, P.grid)));
+    ctx.restore();
+
+    // 4) 12 yıldız: Dünya'dan çıkıp halkaya + "Senin projen"
+    if (t >= P.stars) {
+      var ringK = ease(seg(t, P.stars, P.stars + 2.4));
       for (var si = 0; si < 12; si++) {
-        var sk = ease(clamp(ringK * 1.5 - si * 0.045, 0, 1)); if (sk <= 0) continue;
-        var rp = ringPos(si), sx = lerp(360, rp.x, sk), sy = lerp(360, rp.y, sk), tw = 1 + 0.05 * Math.sin(t * 2.2 + si);
-        ctx.save(); ctx.globalAlpha = fadeAll * Math.min(1, sk * 2); glow2(ctx, sx, sy, 26, "rgba(255,204,0,.5)", 1);
-        ctx.fillStyle = GOLD; star(ctx, sx, sy, 15 * tw * (0.5 + 0.5 * sk), (1 - sk) * Math.PI); ctx.fill(); ctx.restore();
+        var sk = ease(clamp(ringK * 1.5 - si * 0.045)); if (sk <= 0) continue;
+        var rp = ringPos(si), sx = lerp(EX, rp.x, sk), sy = lerp(EY, rp.y, sk), tw2 = 1 + 0.05 * Math.sin(t * 2.2 + si);
+        ctx.save(); ctx.globalAlpha = fadeAll * Math.min(1, sk * 2); glow2(ctx, sx, sy, 24, "rgba(255,204,0,.5)", 1);
+        ctx.fillStyle = GOLD; star(ctx, sx, sy, 13 * tw2 * (0.5 + 0.5 * sk), (1 - sk) * Math.PI); ctx.fill(); ctx.restore();
       }
-      var close = ease(seg(t, P.stars + 2.2, P.stars + 3.4));
-      if (close > 0 && close < 1) { ctx.save(); ctx.globalAlpha = fadeAll * Math.sin(close * Math.PI) * 0.5; glow2(ctx, 360, 360, 250, "rgba(255,204,0,.55)", 1); ctx.restore(); }
-      // ortada: senin projen
-      var cA = ease(seg(t, P.stars + 1.8, P.stars + 2.9));
+      var cA = ease(seg(t, P.stars + 1.6, P.stars + 2.7));
       if (cA > 0) {
-        ctx.save(); ctx.globalAlpha = fadeAll * cA; ctx.fillStyle = WHITE; ctx.font = "800 34px " + DISPLAY; ctx.fillText("Senin", 360, 336); ctx.fillText("projen", 360, 380);
-        ctx.fillStyle = GOLD; ctx.font = "500 17px " + BODY; ctx.fillText("başvuruya hazır", 360, 424); ctx.restore();
+        ctx.save(); ctx.globalAlpha = fadeAll * cA; ctx.fillStyle = WHITE; ctx.font = "800 32px " + DISPLAY; ctx.fillText("Senin projen", 360, 612 + (1 - cA) * 10);
+        ctx.fillStyle = GOLD; ctx.font = "500 18px " + BODY; ctx.fillText("başvuruya hazır", 360, 654 + (1 - cA) * 10); ctx.restore();
       }
     }
   }
@@ -308,10 +280,14 @@
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
   var items = document.querySelectorAll("#phases li");
+  var ADLAR = ["Samanyolu", "Gezegenler", "Mantıksal çerçeve", "Dünya"];
+  [].forEach.call(items, function (li, i) { if (ADLAR[i]) li.textContent = ADLAR[i]; });
+  var fig = canvas.closest ? canvas.closest("figure") : null; if (fig) fig.setAttribute("aria-label", "Samanyolundan Dünya'ya: dağınık fikirlerin projeye dönüşmesinin animasyonu");
+  if (!window.KARA && KOK) { var ks = document.createElement("script"); ks.src = KOK + "../data/kara-noktalari.js"; ks.async = true; document.head.appendChild(ks); }
   var params = new URLSearchParams(location.search);
   var frozen = params.has("t") ? parseFloat(params.get("t")) : null;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FAZ_SON = [4.4, 8.4, 12.9, 20.4], FAZ_BAS = [0.2, P.flip, P.grid, P.ring];
+  var FAZ_SON = [4.3, 8.3, 12.9, 20.4], FAZ_BAS = [0.2, P.flip, P.grid, P.ring];
   if (frozen === null && reduce) frozen = FAZ_SON[3];
 
   var size = 0, visible = true, start = performance.now(), lastPhase = -1;
