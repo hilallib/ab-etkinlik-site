@@ -904,3 +904,79 @@
 
 /* Squarespace sayfayı İngilizce işaretliyor: Türkçe büyük harf (i → İ) için dili düzelt */
 document.documentElement.lang = "tr";
+/* Squarespace köprüsü. Yeni site yüklendiğinde gizli eski şablondaki kamp duyurusunu temizle. */
+(function () {
+  function duzenle() {
+    var eski = document.getElementById("site"), ana = document.querySelector("main#icerik");
+    if (!document.getElementById("ab-sq") || !eski || !ana || eski.contains(ana) ||
+        getComputedStyle(eski).display !== "none" || document.body.isContentEditable ||
+        document.querySelector(".sqs-edit-mode, .sqs-edit-mode-active")) return;
+    eski.setAttribute("data-nosnippet", "");
+    var kamp = eski.querySelector("#block-yui_3_17_2_1_1681637706165_51510 blockquote");
+    if (kamp && /2\s+gün süren 21\s+saat/.test(kamp.textContent)) kamp.remove();
+    eski.querySelectorAll(".author-profile-image img:not([alt])").forEach(function (img) {
+      img.alt = "";
+    });
+    var adres = location.pathname.replace(/\/$/, "");
+    // Yalnız eski Squarespace alanlarını güncelle. Sonradan girilen içerikleri koru.
+    var alanlar = {
+      "/": [
+        [
+          "AB ve Erasmus+ Proje Yazma Eğitimi | AB Etkinlik",
+          "Erasmus+, IPA ve Horizon için proje yazma eğitimi: birebir ve kurumsal programlar, yapay zekâ (AI agent) destekli PCM. 2008'den bu yana, eğitmen Hilal Baktaş."
+        ],
+        [
+          "AB ve Erasmus+ Proje Yazma Eğitimi | AB Etkinlik",
+          "Hilal Baktaş ile 5 haftalık birebir AB proje yazma eğitimini ve kurumlara özel programları keşfedin. Erasmus+, IPA ve Horizon için yapay zekâ destekli PCM."
+        ]
+      ],
+      "/ai-agent-nedir": [
+        [
+          "AI Agent Nedir? Subagent Nedir? Hibe Projesi İçin Agent Ekibi — AB Etkinlik",
+          "AI agent ve subagent nedir, nasıl çalışır? Koordinatör agent işi böler, uzman agent'lar çalışır, kritik adımda karar sende. Hibe ve AB projesi yazımından örnek, birebir özel derste kendi agent ekibini kur."
+        ],
+        [
+          "Hibe Projelerinde AI Agent ve Subagent Nedir? | AB Etkinlik",
+          "Bir hibe projesi örneğinde koordinatör agent ile alt agentların görevlerini, iş bölümünü ve hangi adımlarda insan onayı gerektiğini incele."
+        ]
+      ],
+      "/ab-proje-yazma-egitimi": [
+        [
+          "AB Proje Yazma ve PCM Eğitimi: Birebir, 5 Hafta — AB Etkinlik",
+          "Birebir PCM eğitimi: kendi projen üzerinde mantıksal çerçeve, başvuru formu ve ortaklık; yapay zekâ (AI agent) desteğiyle 5 haftada. 25.000 TL + KDV."
+        ],
+        [
+          "AB Proje Yazma ve PCM Eğitimi | 5 Hafta | AB Etkinlik",
+          "5 haftalık birebir PCM eğitiminde kendi projen için mantıksal çerçeve oluştur, ortaklarını belirle ve yapay zekâ desteğiyle başvuru formunu hazırla."
+        ]
+      ]
+    };
+    var alan = alanlar[adres === "/new-index-1" ? "/" : adres || "/"];
+    if (alan) {
+      if (document.title === alan[0][0]) document.title = alan[1][0];
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta && meta.content === alan[0][1]) meta.content = alan[1][1];
+    }
+    if (adres === "/gizlilik" && !document.querySelector('meta[name="description"]')) {
+      var aciklama = document.createElement("meta");
+      aciklama.name = "description";
+      aciklama.content = "AB Etkinlik sitesinde kişisel bilgilerin nasıl kullanıldığını, çerez tercihlerini ve iletişim seçeneklerini inceleyin.";
+      document.head.appendChild(aciklama);
+    }
+    if (!adres.startsWith("/testimonials/2017/")) return;
+    var basliklar = {
+      "ps74duif6rghl31bj5z9i717nyeejn": "Beş günlük PCM kampında proje yazma deneyimi",
+      "90motz8dvrh3dku2sk4hf2ysf086rh": "Proje yazımını adım adım öğrenmek",
+      "cawtagrzvzrevil219z0dgk5aifi8x": "KA1 ve KA2 proje yazma eğitimi deneyimi",
+      "omsbgsq9xdfhi9rvxzwjxz3kodo7dp": "Uygulamalı Erasmus+ eğitiminde iki gün",
+      "ddod96khq1tspomld40tywjzsyrrr5": "Proje eğitiminde ekip desteği",
+      "hx246b60itbhccuamqn4wfe67r2bl6": "Proje üretmek isteyenlere katılımcı önerisi"
+    };
+    var ad = basliklar[adres.split("/").pop()];
+    if (typeof ad === "string" && /^\s*\| AB Etkinlik/.test(document.title)) {
+      document.title = ad + " | AB Etkinlik";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", duzenle, {once:true});
+  else duzenle();
+})();
