@@ -927,7 +927,7 @@ document.documentElement.lang = "tr";
         ],
         [
           "AB ve Erasmus+ Proje Yazma Eğitimi | AB Etkinlik",
-          "Hilal Baktaş ile 5 haftalık birebir AB proje yazma eğitimini ve kurumlara özel programları keşfedin. Erasmus+, IPA ve Horizon için yapay zekâ destekli PCM."
+          "Hilal Baktaş ile birebir veya kurumsal proje yazma eğitimi. Erasmus+, IPA ve Horizon Europe hibe çağrılarını incele, kendi başvurunu hazırla."
         ]
       ],
       "/ai-agent-nedir": [
@@ -946,8 +946,8 @@ document.documentElement.lang = "tr";
           "Birebir PCM eğitimi: kendi projen üzerinde mantıksal çerçeve, başvuru formu ve ortaklık; yapay zekâ (AI agent) desteğiyle 5 haftada. 25.000 TL + KDV."
         ],
         [
-          "AB Proje Yazma ve PCM Eğitimi | 5 Hafta | AB Etkinlik",
-          "5 haftalık birebir PCM eğitiminde kendi projen için mantıksal çerçeve oluştur, ortaklarını belirle ve yapay zekâ desteğiyle başvuru formunu hazırla."
+          "AB Proje Yazma Eğitimi | 5 Hafta Birebir | AB Etkinlik",
+          "5 haftalık birebir online AB proje yazma eğitiminde kendi hibe çağrını seç, PCM ile mantıksal çerçeveni kur ve başvuru formunu Hilal Baktaş ile doldur."
         ]
       ]
     };
@@ -956,6 +956,37 @@ document.documentElement.lang = "tr";
       if (document.title === alan[0][0]) document.title = alan[1][0];
       var meta = document.querySelector('meta[name="description"]');
       if (meta && meta.content === alan[0][1]) meta.content = alan[1][1];
+    }
+    // Squarespace gövdesi yenilendiğinde aynı soruyu iki kez ekleme.
+    if (adres === "/ab-proje-yazma-egitimi") {
+      var first = ana.querySelector("#sorular .wrap > details");
+      if (first) {
+        var questions = [
+          [
+                    "PCM eğitiminde kendi projem için ne hazırlayacağım?",
+                    "Proje döngüsü yönetimi (PCM) yöntemini kendi fikrine uygulayacaksın. Önce sorunu ve etkilenen grupları belirleyecek, ardından faaliyetleri, beklenen sonuçları ve başarı göstergelerini mantıksal çerçeveye yerleştireceksin. Son hafta bu çalışmayı başvuru formuna aktaracaksın."
+          ],
+          [
+                    "Erasmus+ projem için ortakları nasıl seçeceğim?",
+                    "Önce seçtiğin çağrının ortaklık koşullarını inceleyeceğiz. Ardından her faaliyet için hangi uzmanlığa ihtiyaç olduğunu belirleyip olası ortakların görevlerini yazacağız."
+          ],
+          [
+                    "Hangi hibe çağrısının fikrime uygun olduğunu bilmiyorsam ne yapabilirim?",
+                    "İlk derse çözmek istediğin sorunu ve çalışacağın grubu anlatan kısa bir notla gelebilirsin. Erasmus+, Horizon Europe, IPA ve kalkınma ajansı çağrılarındaki başvuru koşullarını ve değerlendirme ölçütlerini birlikte inceleyeceğiz."
+          ]
+];
+        var existing = Array.from(first.parentNode.querySelectorAll("summary"), function (el) { return el.textContent.trim(); });
+        questions.forEach(function (pair) {
+          if (existing.includes(pair[0])) return;
+          var item = document.createElement("details");
+          var heading = document.createElement("summary");
+          var answer = document.createElement("p");
+          heading.textContent = pair[0];
+          answer.textContent = pair[1];
+          item.append(heading, answer);
+          first.before(item);
+        });
+      }
     }
     if (adres === "/gizlilik" && !document.querySelector('meta[name="description"]')) {
       var aciklama = document.createElement("meta");
